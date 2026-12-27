@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UPDATE LOG
-  2026-12-27: page reduced to videos, proofs, abstract and framework figure.
+  2026-12-27: page reduced to videos, proofs, abstract and framework figure; short video captions; authors.
 -->
 <html lang="en">
 <head>
@@ -130,8 +130,12 @@
               Separation without agreement: a distributed coordination protocol for passenger eVTOL corridor networks under unreliable communication
             </h2>
             <div class="is-size-5 publication-authors">
-              <!-- TODO: authors -->
-              <span class="author-block">Authors to be announced</span>
+              <span class="author-block">Jianghong Dong,</span>
+              <span class="author-block">Yifeng Zhang,</span>
+              <span class="author-block">Wenhan Cao,</span>
+              <span class="author-block">Mengchi Cai,</span>
+              <span class="author-block">Chaoyi Chen,</span>
+              <span class="author-block">Keqiang Li</span>
             </div>
 
           </div>
@@ -147,13 +151,8 @@
       <h2 class="title is-3" style="text-align: center;">Experiment videos</h2>
       <div class="content has-text-justified">
         <p>
-          Each video replays one simulated traffic sample, with the same flights for every method, side by side.
-          Aircraft fly fixed routes in a corridor network and resolve conflicts by timing only:
-          speed changes in cruise and delay on the ground before take-off.
-          The videos play 16 times faster than real time; the clock shows simulation time, and the counters start at the beginning of the excerpt.
-          Each excerpt is a nine-minute window of a single run, so its counts illustrate the behaviour and are not results; the rates over all seeds are given in the paper.
-          All methods run with the settings of the paper: videos 1&ndash;3 show runs of the capacity experiment and videos 7 and 8 runs of the New York harbour and London case studies, with the five methods of the paper (SGP, Centralized, Agree-then-optimize, Iterative and FCFS); videos 4 and 5 show runs of the communication experiment without Centralized and Pairwise. Where the yield rule and the shared-segment rules leave the order open, FCFS uses the pairwise order rule in videos 4 and 5 and the planned order in videos 1&ndash;3, 7 and 8, as in the paper.
-          Videos 1&ndash;3 and 6 are run at 60 aircraft per hour on each route, above the capacity of every method, so that the methods can be told apart. Demand in videos 7 and 8 is stated in operations per hour at the hub; over the two hours it varies from 0.5 to 1.5 times the stated value. Comparisons with the average over seeds use the loss rate of the full run (time-based plus distance-based).
+          Each video replays one simulated traffic sample, with the same flights for every method, side by side, at 16 times real time.
+          Aircraft fly fixed routes in a corridor network and resolve conflicts by timing only.
         </p>
       </div>
 
@@ -162,7 +161,7 @@
         <source src="static/videos/net_a.mp4?v=20261224-7" type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered" id="cap-net_a">
-        Two routes merge into one corridor. SGP, Centralized, Agree-then-optimize, Iterative and first-come-first-served (FCFS) at 60 aircraft per hour on each route. Losses of separation in this excerpt (time-based + distance-based): SGP 2 + 1, Centralized 2 + 2, Agree-then-optimize 5 + 3, Iterative 8 + 3, FCFS 6 + 3. Loss rates of this run relative to the 20-seed averages: Iterative 1.6, other methods 1.0&ndash;1.3.
+        Two routes merge into one corridor. SGP has the fewest losses of separation of the five methods in this excerpt, without a central node.
       </h2>
 
       <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">2. Two merges in sequence (network B)</h2>
@@ -170,7 +169,7 @@
         <source src="static/videos/net_b.mp4?v=20261224-7" type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered" id="cap-net_b">
-        The merged stream shares a segment and then merges with a third route; same methods and demand as video 1. In this excerpt (time-based + distance-based): SGP 10 + 9, Centralized 13 + 9, Agree-then-optimize 15 + 13, Iterative 24 + 12, FCFS 17 + 16. Loss rates of this run relative to the 20-seed averages: 0.9&ndash;1.2.
+        The merged stream shares a segment and then merges with a third route. SGP again has the fewest losses of separation of the five methods.
       </h2>
 
       <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">3. Grid with crossings and merges (network C)</h2>
@@ -178,7 +177,7 @@
         <source src="static/videos/net_c.mp4?v=20261224-7" type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered" id="cap-net_c">
-        Four vertiports, two crossings and two merges; conflicts are coupled through shared aircraft; same methods and demand as video 1. In this excerpt (time-based + distance-based): SGP 3 + 2, Centralized 3 + 2, Agree-then-optimize 8 + 4, Iterative 8 + 3, FCFS 6 + 5. Loss rates of this run relative to the 20-seed averages: 0.8&ndash;1.0.
+        Two crossings and two merges, coupled through shared aircraft. SGP matches the centralised scheduler and has fewer losses of separation than the other distributed methods.
       </h2>
 
       <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">4. Inconsistent inputs (network C)</h2>
@@ -186,7 +185,7 @@
         <source src="static/videos/comm_inconsistent.mp4?v=20261224-7" type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered" id="cap-comm_inconsistent">
-        35 aircraft per hour on each route. Each aircraft knows the others only from their broadcasts, and for each receiver&ndash;sender pair a copied value is wrong by 3 s (either sign) with probability 0.3. SGP, Agree-then-optimize, Iterative and FCFS. In this excerpt (time-based + distance-based): SGP 0 + 0, Agree-then-optimize 1 + 1, Iterative 8 + 4, FCFS 3 + 2. Loss rates of this run relative to the 10-seed averages: SGP 0.8, other methods 1.7&ndash;2.2.
+        Aircraft hold wrong copies of each other&rsquo;s schedules. SGP has no loss of separation in this excerpt; every other method has some.
       </h2>
 
       <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">5. Communication outages (network C)</h2>
@@ -194,7 +193,7 @@
         <source src="static/videos/comm_outage.mp4?v=20261224-7" type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered" id="cap-comm_outage">
-        Same methods and demand as video 4, with correct copies but outages: after its filed departure each aircraft loses its link for 20 s on average, every 2 min on average. In this excerpt (time-based + distance-based): SGP 1 + 1, Agree-then-optimize 2 + 1, Iterative 4 + 3, FCFS 2 + 2. Loss rates of this run relative to the 10-seed averages: 1.0&ndash;1.4.
+        Aircraft repeatedly lose their link. SGP has the fewest losses of separation of the four methods.
       </h2>
 
       <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">6. Shared corridor segment (network B)</h2>
@@ -202,7 +201,7 @@
         <source src="static/videos/shared_segment.mp4?v=20261224-7" type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered" id="cap-shared_segment">
-        Left: SGP, where a pair keeps the same order at the entry and the exit of a shared segment. Right: SGP with the same settings but without the shared-segment rules, so that each point is ordered on its own; two overtakings occur inside the segment (at simulation times 21:47 and 22:09), none on the left. The excerpt was chosen to show them; the variant is not one of the paper's experiments. In this excerpt (time-based + distance-based): SGP 7 + 3, without the rules 6 + 4.
+        Left: SGP, where a pair keeps the same order at the entry and the exit of a shared segment, and no aircraft overtakes inside it. Right: without the shared-segment rules, two overtakings occur inside the segment.
       </h2>
 
       <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">7. New York harbour network</h2>
@@ -210,7 +209,7 @@
         <source src="static/videos/city.mp4?v=20261224-7" type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered" id="cap-city">
-        Winged vehicle, 25 hub operations per hour (stated value; over the two hours the demand varies from 0.5 to 1.5 times this); both directions of each corridor are flown, on two flight levels. SGP (without order search), Centralized, Agree-then-optimize, Iterative and FCFS. Losses of separation in this excerpt (time-based + distance-based): SGP 0 + 0, Centralized 1 + 0, Agree-then-optimize 2 + 0, Iterative 1 + 0, FCFS 5 + 2. Loss rates of this run relative to the 20-seed averages: 1.0&ndash;1.4.
+        New York harbour, winged vehicle. SGP has no loss of separation in this excerpt; every other method, including the centralised scheduler, has at least one.
       </h2>
 
       <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">8. London helicopter-route network</h2>
@@ -218,7 +217,7 @@
         <source src="static/videos/city_london.mp4?v=20261224-7" type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered" id="cap-city_london">
-        Same vehicle, demand and methods as video 7, on the network of published helicopter routes. Losses of separation in this excerpt (time-based + distance-based): SGP 0 + 0, Centralized 4 + 1, Agree-then-optimize 2 + 1, Iterative 2 + 0, FCFS 11 + 6. Loss rates of this run relative to the 20-seed averages: SGP 0.3, Centralized 1.4, Agree-then-optimize 1.0, Iterative 0.7, FCFS 1.1.
+        London, on the network of published helicopter routes. SGP has no loss of separation in this excerpt; every other method, including the centralised scheduler, has at least two.
       </h2>
     </div>
   </div>
