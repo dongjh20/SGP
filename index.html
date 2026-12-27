@@ -562,7 +562,7 @@ since \(x_j^\star-\Delta_e\ge x_i^\star\) by <a href="#hyp-H2">(H2)</a>. Its bro
         <div class="content has-text-justified">
           <p>
             Electric vertical take-off and landing (eVTOL) aircraft are regarded as a promising way to relieve urban congestion.
-            Most existing methods to coordinate them in corridor networks, by a ground scheduler that communicates with every aircraft or by agreement among the aircraft, depend on messages arriving in time.
+            However, most existing coordination methods keep the aircraft separated only if messages arrive in time.
             To remove this dependence, we propose the Separation Grant Protocol (SGP), a distributed protocol in which each aircraft of a conflicting pair limits its own timing, the two limits alone imply the required gap, and messages only transfer slack.
             We prove that, for a bounded timing error, such a pair stays separated under arbitrary message loss, delay and reordering without prior agreement on the order, and that, under stated conditions, the exchange converges to a centralised scheduler&rsquo;s solution.
             On synthetic networks, SGP matches the capacity of a centralised scheduler with perfect information and reaches 1.1&ndash;1.2 times that of an agreement-first scheme derived from NASA&rsquo;s merging and spacing method, with no significant change in losses of separation under up to 50% message loss; in case studies of New York harbour and London, its capacity exceeds the centralised scheduler&rsquo;s.
