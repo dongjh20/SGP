@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- UPDATE LOG
-  2026-12-26: abstract, contributions, captions and concept figure updated to the revised paper; proofs moved to proofs.html.
+  2026-12-27: page reduced to videos, proofs, abstract and framework figure.
 -->
 <html lang="en">
 <head>
@@ -27,6 +27,96 @@
   <script src="static/js/bulma-carousel.min.js"></script>
   <script src="static/js/bulma-slider.min.js"></script>
   <script src="static/js/index.js"></script>
+  <style>
+    /* Styles used on this page only; the shared look comes from index.css. */
+    .proofs-body { font-size: 1.05rem; line-height: 1.75; color: var(--text-primary); }
+    .proofs-body p { margin-bottom: 1rem; }
+    .proofs-body [id] { scroll-margin-top: 1.25rem; }
+    .proofs-body h2.proofs-section { margin-top: 0; }
+    .proofs-body h2.proofs-section::after { left: 0; transform: none; }
+    .proofs-body h3.proofs-subsection { margin: 2.5rem 0 1rem; color: var(--text-primary); font-weight: 700; }
+    .proofs-body a, .proofs-toc a { color: var(--primary-color) !important; }
+    .proofs-body a:hover, .proofs-toc a:hover { color: var(--primary-hover) !important; text-decoration: underline; }
+    .proofs-toc ul { list-style: none; margin: 0.25rem 0 0.25rem 1.25rem; }
+    .proofs-toc > ul { margin-left: 0; }
+    .proofs-toc > ul > li { margin-bottom: 0.9rem; }
+    .proofs-toc > ul > li > a { font-weight: 700; }
+    .statement {
+      margin: 1.5rem 0;
+      padding: 1rem 1.4rem;
+      background: var(--background-secondary);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #87CEEB;
+      border-radius: var(--border-radius);
+      font-style: italic;
+    }
+    .statement-origin { margin-bottom: 0.35rem !important; color: var(--text-secondary); font-size: 0.8rem; font-style: normal; font-weight: 600; letter-spacing: 0.04em; }
+    .statement.from-paper { background: var(--background-primary); border-left-color: var(--text-light); }
+    .statement .labelled { margin-bottom: 0; font-style: italic; }
+    .statement .item-label { flex-basis: 1.6rem; font-style: normal; }
+    .statement-head { font-style: normal; }
+    .statement p:last-child, .proof p:last-child { margin-bottom: 0; }
+    .proof { margin: 1.25rem 0 1.75rem; }
+    .proof::after { content: ''; display: block; clear: both; }
+    .qed { float: right; margin-left: 0.75rem; font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif; }
+    .run-in { color: var(--text-primary); }
+    .content ul.labelled { list-style: none; margin: 1rem 0 1.25rem; }
+    .labelled li { display: flex; gap: 0.7rem; margin-bottom: 0.45rem; }
+    .labelled li > div { flex: 1; min-width: 0; }
+    .item-label { flex: 0 0 2.6rem; }
+    .eq-block { display: block; overflow-x: auto; overflow-y: hidden; }
+    .proofs-body mjx-container[display="true"] { margin: 1rem 0 !important; padding: 0.15rem 0; overflow-x: auto; overflow-y: hidden; }
+    .statement:target, .labelled li:target, .eq-block:target { background: #fef9c3; }
+  </style>
+  <style>
+    .proofs-fold { margin: 1rem 0; border: 1px solid var(--border-color); border-radius: var(--border-radius); background: var(--background-primary); }
+    .proofs-fold > summary { cursor: pointer; padding: 0.9rem 1.2rem; font-size: 1.25rem; font-weight: 700; color: var(--text-primary); }
+    .proofs-fold[open] > summary { border-bottom: 1px solid var(--border-color); }
+    .proofs-fold-body { padding: 1.2rem 1.4rem 1.4rem; }
+    .proofs-fold-body > h3.proofs-subsection:first-child { margin-top: 0.5rem; }
+    #proofs { display: block; }
+    #proofs > .container { min-width: 0; }
+  </style>
+  <script>
+    // A link to a statement inside a folded section opens that section first.
+    function openFoldFor(hash) {
+      if (!hash || hash.length < 2) { return; }
+      var target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!target) { return; }
+      var fold = target.closest('details');
+      if (fold && !fold.open) { fold.open = true; }
+      target.scrollIntoView();
+    }
+    window.addEventListener('hashchange', function () { openFoldFor(location.hash); });
+    document.addEventListener('DOMContentLoaded', function () { openFoldFor(location.hash); });
+  </script>
+  <script>
+    window.MathJax = {
+      // All files, fonts included, come from static/mathjax.
+      loader: { paths: { fonts: '[mathjax]/fonts' } },
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        tags: 'none',
+        macros: { xiv: ['\\xi_{#1}^{#2}', 2] }
+      },
+      options: {
+        enableSpeech: false,
+        enableBraille: false,
+        enableEnrichment: false,
+        menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: true } }
+      },
+      startup: {
+        pageReady: function () {
+          return MathJax.startup.defaultPageReady().then(function () {
+            // The formulas change the page height, so go to the requested anchor again.
+            openFoldFor(location.hash);
+          });
+        }
+      }
+    };
+  </script>
+  <script defer src="static/mathjax/tex-chtml.js"></script>
 </head>
 <body>
 
@@ -43,209 +133,12 @@
               <!-- TODO: authors -->
               <span class="author-block">Authors to be announced</span>
             </div>
-            <div class="is-size-5 publication-authors">
-              <!-- TODO: affiliations -->
-              <span class="author-block"></span>
-            </div>
 
-            <nav class="paper-access" aria-label="Full paper links">
-              <p class="paper-access-label">Paper</p>
-              <div class="publication-links paper-access-links">
-                <!-- TODO: replace with the real links (arXiv / journal) when available -->
-                <span class="link-block">
-                  <span class="button is-normal is-rounded paper-link" aria-disabled="true">
-                    <span class="icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span>
-                    <span>Under review &ndash; link coming soon</span>
-                  </span>
-                </span>
-              </div>
-            </nav>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-<!-- Abstract -->
-<section class="section hero is-light" id="abstract">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Electric vertical take-off and landing (eVTOL) aircraft are regarded as a promising way to relieve urban congestion.
-            Most existing methods to coordinate them in corridor networks, by a ground scheduler that communicates with every aircraft or by agreement among the aircraft, depend on messages arriving in time.
-            To remove this dependence, we propose the Separation Grant Protocol (SGP), a distributed protocol in which each aircraft of a conflicting pair limits its own timing, the two limits alone imply the required gap, and messages only transfer slack.
-            We prove that, for a bounded timing error, such a pair stays separated under arbitrary message loss, delay and reordering without prior agreement on the order, and that, under stated conditions, the exchange converges to a centralised scheduler&rsquo;s solution.
-            On synthetic networks, SGP matches the capacity of a centralised scheduler with perfect information and reaches 1.1&ndash;1.2 times that of an agreement-first scheme derived from NASA&rsquo;s merging and spacing method, with no significant change in losses of separation under up to 50% message loss; in case studies of New York harbour and London, its capacity exceeds the centralised scheduler&rsquo;s.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Key idea -->
-<section class="hero is-small" id="idea">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3" style="max-width: 100%; margin: auto; text-align: center;">Key idea</h2>
-      <br>
-      <div class="image-container has-text-centered" style="max-width: 80%; margin: auto;">
-        <img src="static/images/sgp-concept.png?v=20261226" alt="Corridor network with a conflict point, and the difference between agreeing before acting and holding limits" style="height: auto;"/>
-        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
-          Setting and idea. (a) eVTOL aircraft on a corridor network interact at conflict points (merges, crossings, the ends of shared segments, vertiports); at the highlighted merge the leader <em>i</em> keeps <em>x<sub>i</sub></em>&nbsp;&le;&nbsp;<em>u<sub>e</sub></em> and the follower <em>j</em> keeps <em>x<sub>j</sub></em>&nbsp;&ge;&nbsp;<em>l<sub>e</sub></em>, and slack is passed by grant messages.
-          (b) Typical approach: schemes that agree before acting need messages to arrive before aircraft may move.
-          (c) Ours: each aircraft is safe inside its own limit, and a lost message only leaves slack unused.
-        </h2>
-      </div>
-      <div class="content has-text-justified" style="max-width: 80%; margin: 2rem auto 0;">
-        <p>
-          At each conflict point the aircraft that passes first (the leader) holds an upper limit on its timing and the one that passes second (the follower) holds a lower limit.
-          The two limits alone imply the required gap. Messages only move slack, the unused room inside a limit, from an aircraft that does not need it to one that does.
-        </p>
-        <p>
-          Separation between two aircraft at a shared point is one inequality between their passing times. It can be split into two one-sided promises, and each aircraft can keep its own promise without hearing from anyone.
-          Efficiency, meaning who should give way and by how much, is a network-wide question that does need information.
-          Slack is transferred by cumulative counters that only grow and are merged by taking the maximum. A pair is <em>locked</em> once its two limits are in place; a message that is lost, late, duplicated or out of order can then delay an improvement, but it cannot reduce the guaranteed gap of a locked pair.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Framework -->
-<section class="hero is-small" id="framework">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3" style="max-width: 100%; margin: auto; text-align: center;">Framework</h2>
-      <br>
-      <div class="image-container has-text-centered" style="max-width: 80%; margin: auto;">
-        <img src="static/images/sgp-framework.png?v=20261224-7" alt="Steps that every aircraft runs in SGP, and which of them carry the separation guarantee" style="height: auto;"/>
-        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
-          Every aircraft runs the same steps. Only the limits and the handshake carry the time-separation guarantee;
-          an error or disagreement in targets and orders cannot violate it.
-        </h2>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Contributions -->
-<section class="section" id="contributions">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Contributions</h2>
-    <div class="content has-text-justified">
-      <ol>
-        <li>
-          <strong>A separation guarantee that does not depend on message delivery.</strong>
-          We propose SGP, in which a locked pair provably keeps its required time separation, for aircraft that meet their target times within a stated margin, under arbitrary loss, delay, duplication and reordering of messages, without timers and without prior agreement on the order. To the best of our knowledge, no other decentralised method for low-altitude traffic has been proved to do this. In the experiments, no significant change in the rate of losses of separation was detected under message loss of up to 50% and mean delays of up to 5&nbsp;s.
-        </li>
-        <li>
-          <strong>Efficiency close to that of a centralised scheduler, without a central node.</strong>
-          Both aircraft of a pair adjust, and we prove that, under the conditions of <a href="proofs.html#thm-5">Theorem&nbsp;5</a>, the exchange of grants converges to the solution of a centralised scheduler with the same orders, in bounded time on acyclic components with bounded message delays, with all locked pairs separated in every intermediate state. A pairwise order rule and a search over the orders of the pairs not yet locked choose who gives way without affecting the guarantee. On three synthetic networks, the capacity of SGP matches that of a centralised scheduler with perfect information and is 1.1 to 1.2 times that of an agreement-first scheme and 1.6 to 2.1 times that of first-come-first-served (FCFS).
-        </li>
-        <li>
-          <strong>Applicability to corridor networks under a distance standard.</strong>
-          We compute time gaps for merges and crossings with turning legs, and for shared segments, that imply the distance standard under stated kinematic assumptions, and add a sufficient condition for arbitrary changes of speed on a shared segment that each aircraft can check from its own state. In case studies on New York harbour and the published helicopter routes of London, for a winged and a multirotor vehicle, SGP has a higher capacity and a lower mean delay than the centralised scheduler.
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- Main results -->
-<section class="hero is-small" id="results">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Main results</h2>
-
-      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">Test networks</h3>
-      <div class="has-text-centered">
-        <img src="static/images/sgp-networks.png" alt="Synthetic networks A, B and C, the New York harbour network and the London network" style="height: auto;"/>
-      </div>
-      <div class="content has-text-justified" style="margin-top: 1rem;">
-        <p>
-          Network A has one merge, network B two merges in sequence joined by a shared segment, and network C is a grid with two crossings and two merges.
-          The New York harbour network uses the public coordinates of three heliports and four airports; its corridors were laid out by us.
-          The London network follows the published helicopter routes, simplified to within 300 m; the choice of the other five aerodromes, the dashed spurs to them, the two flight levels, the pads and the demand are ours.
-        </p>
-        <p>
-          A <em>loss of separation</em> (LoS) is counted when two aircraft pass a conflict point with a gap smaller than required (time criterion); rates are per airborne flight hour (LoS/FH). <em>Capacity</em> is the largest demand at which the mean loss rate stays below 0.1 LoS/FH on the synthetic networks and below 0.5 LoS/FH in the city networks. Brackets give 95% bootstrap intervals.
-          <em>Centralized</em> is a centralised scheduler with perfect, instantaneous knowledge of all aircraft. All methods use the yield rule at vertiports and the shared-segment rules; the order of any other pair is the planned one for first-come-first-served (FCFS) and follows the pairwise order rule for all other methods, including Centralized.
-        </p>
-      </div>
-
-      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">Synthetic networks</h3>
-      <div class="has-text-centered">
-        <img src="static/images/sgp-capacity.png?v=20261224-7" alt="Loss of separation versus demand, and capacity, of five methods on networks A, B and C" style="height: auto;"/>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Synthetic networks (time criterion, 20 seeds). (a)&ndash;(c) Mean loss rate versus demand per route; logarithmic axis, means of zero are not drawn; the dotted line is the capacity threshold. (d) Capacity on the same demand axis: estimate (marker and number) and 95% bootstrap interval; the dashed line marks the capacity of SGP.</p>
-      </div>
-      <div class="content has-text-justified" style="margin-top: 1rem;">
-        <ul>
-          <li>The capacity of SGP is not significantly different from that of Centralized: the paired ratio is 1.03 [0.93, 1.26], 1.03 [0.94, 1.10] and 1.02 [0.98, 1.06] on networks A, B and C.</li>
-          <li>It is 1.13 to 1.22 times that of Agree-then-optimize, whose aircraft wait for the agreement round and fall back on the FCFS rule if it does not complete in time, 1.34 to 1.60 times that of Iterative, and 1.57, 1.83 and 2.14 times that of FCFS.</li>
-          <li>Of the edges that existed when their follower passed the conflict point, 96.4%, 90.1% and 97.3% were locked at that moment. No time-criterion LoS occurred on a locked edge in any run.</li>
-        </ul>
-      </div>
-
-      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">Communication faults and inconsistent information</h3>
-      <div class="has-text-centered">
-        <img src="static/images/sgp-communication.png?v=20261224-7" alt="Loss of separation under message loss, delay, outages and input errors on networks B and C" style="height: auto;"/>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Communication faults and input errors at the higher of the two demand levels (time criterion): means over 10 seeds with 95% confidence intervals, cut at zero. Pairwise, in which the two aircraft of a pair split the required adjustment by a request and a reply, is given as numbers (mean &plusmn; 95% half-width) below each condition, because on network C its loss rate is 1.8 to 3.1 times the highest of those drawn. FCFS uses the pairwise order rule here; Centralized (perfect information) was run for the nominal condition only.</p>
-      </div>
-      <div class="content has-text-justified" style="margin-top: 1rem;">
-        <p>In this experiment every method except Centralized learns about other aircraft from received broadcasts; required gaps and the candidate pairs on shared segments are computed from the filed plans, and the speed profile of the aircraft ahead on a shared segment is taken as known.</p>
-        <ul>
-          <li><strong>Message loss and delay.</strong> No significant change in the loss rate of SGP was detected under the combination of 50% message loss with a mean delay of 2 s, or under message loss of up to 50% and mean delays of up to 5 s (95% intervals at the higher of the two demands tested: up to +0.12 LoS/FH).</li>
-          <li><strong>Outages.</strong> Under outages every 2 min the mean loss rate of every distributed method rises; pooled over the two demand levels, that of SGP rises by 0.046 &plusmn; 0.056 LoS/FH on network B and 0.090 &plusmn; 0.066 on network C. SGP has the lowest mean loss rate of the five distributed methods in the figure; the difference is significant against all four others on network C, but on network B only against Pairwise.</li>
-          <li><strong>Inconsistent information.</strong> With schedule errors of &plusmn;3 s no significant change in the pooled loss rate was detected for SGP (+0.010 &plusmn; 0.020 LoS/FH on network B and &minus;0.001 &plusmn; 0.019 on network C; pooled over the two demand levels), nor for the other four distributed methods.</li>
-        </ul>
-      </div>
-
-      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">New York harbour and London</h3>
-      <div class="bmk-table-wrap">
-        <table class="bmk-perf-table" style="white-space: nowrap;">
-          <thead>
-            <tr><th>Capacity</th><th>New York harbour,<br>winged</th><th>New York harbour,<br>multirotor</th><th>London,<br>winged</th><th>London,<br>multirotor</th></tr>
-          </thead>
-          <tbody>
-            <tr class="bmk-row-ours"><td>SGP</td><td>27.6 [26.4, 29.7]</td><td>20.0 [18.7, 21.1]</td><td>30.5 [29.5, 31.2]</td><td>25.7 [23.9, 27.6]</td></tr>
-            <tr class="bmk-row-ours"><td>SGP with order search</td><td>&gt;30</td><td>23.3 [22.0, 25.4]</td><td>34.8 [32.5, &gt;40]</td><td>29.8 [28.2, 30.8]</td></tr>
-            <tr><td>Centralized</td><td>24.5 [22.3, 25.6]</td><td>17.3 [16.1, 19.0]</td><td>22.1 [21.4, 23.9]</td><td>22.8 [21.6, 24.9]</td></tr>
-            <tr><td>Agree-then-optimize</td><td>23.3 [21.0, 25.5]</td><td>17.3 [16.2, 19.3]</td><td>22.1 [20.5, 24.8]</td><td>20.3 [18.5, 21.6]</td></tr>
-            <tr><td>Iterative</td><td>18.0 [17.3, 19.0]</td><td>15.9 [14.8, 16.7]</td><td>22.7 [21.8, 23.7]</td><td>18.0 [17.1, 19.2]</td></tr>
-            <tr><td>FCFS</td><td>8.7 [6.9, 11.0]</td><td>9.1 [7.7, 10.6]</td><td>15.7 [13.1, 16.9]</td><td>13.1 [11.2, 15.1]</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="has-text-centered" style="margin-top: 0.75rem; font-size: 0.9rem;">
-        Demand, in hub operations per hour, at which the mean loss rate reaches 0.5 LoS/FH; 20 seeds in each city. Demand is stated in operations per hour at the hub; over two hours it rises from 0.5 to 1.5 times the stated value in 30 min, stays there for 60 min and falls back in 30 min. The largest demand tested is 30 (New York harbour) and 40 (London) hub operations per hour.
-      </p>
-      <div class="has-text-centered" style="margin-top: 2rem;">
-        <img src="static/images/sgp-city.png?v=20261224-8" alt="Loss of separation and mean delay versus demand in the London case study" style="height: auto;"/>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;">London, on the network of published helicopter routes (time criterion, 20 seeds). (a, b) Mean loss rate versus demand for the winged vehicle and the multirotor; logarithmic axis, means of zero are not drawn; the dotted line is the capacity threshold of 0.5 LoS/FH. (c, d) Mean total delay per flight. SGP with order search is drawn as a dashed line with open circles. Capacities are in the table above.</p>
-      </div>
-      <div class="content has-text-justified" style="margin-top: 1rem;">
-        <ul>
-          <li>The capacity of SGP exceeds that of Centralized by 3.1 [1.5, 5.8] (winged) and 2.7 [1.4, 3.8] (multirotor) hub operations per hour in New York harbour, and by 8.4 [7.0, 9.2] and 2.9 [1.4, 4.4] in London.</li>
-          <li>SGP and Centralized behave alike at low demand and diverge at high demand: for the winged vehicle in London they delay a flight by 9 and 11 s on average at 15 hub operations per hour; at 30 the mean delay is 44 s for SGP and 169 s for Centralized. The same pattern is found in New York harbour.</li>
-          <li>The order search over pairs that are not yet locked lowers the loss rate of SGP, pooled over vehicles and demands (5 to 30), by 0.15 &plusmn; 0.03 LoS/FH (38%) in New York harbour and by 0.09 &plusmn; 0.02 LoS/FH (40%) in London, relative to the basic protocol.</li>
-          <li>Of the edges that existed when their follower passed, 96.0% were locked in New York harbour (97.7% with order search) and 95.7% in London (97.5%). No time-criterion LoS occurred on a locked edge in either city, with or without search.</li>
-        </ul>
-      </div>
-
-      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">Model checking and BlueSky cross-check</h3>
-      <div class="content has-text-justified">
-        <ul>
-          <li><strong>Model checking.</strong> All 18 two-aircraft instances and 17 smaller three-aircraft instances (11 of them with fixed shifts) were explored completely without a violation; larger instances could not be completed.</li>
-          <li><strong>BlueSky.</strong> The ordering of the methods is confirmed in the open-source simulator BlueSky on networks A, B and C. The timing error of SGP was at most 0.073 s, below a third of the margin of 0.25 s, and no time-criterion LoS occurred on a locked edge with this margin.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- Experiment videos -->
 <section class="hero teaser" id="videos">
@@ -258,7 +151,7 @@
           Aircraft fly fixed routes in a corridor network and resolve conflicts by timing only:
           speed changes in cruise and delay on the ground before take-off.
           The videos play 16 times faster than real time; the clock shows simulation time, and the counters start at the beginning of the excerpt.
-          Each excerpt is a nine-minute window of a single run, so its counts illustrate the behaviour and are not results; the rates over all seeds are given above and in the paper.
+          Each excerpt is a nine-minute window of a single run, so its counts illustrate the behaviour and are not results; the rates over all seeds are given in the paper.
           All methods run with the settings of the paper: videos 1&ndash;3 show runs of the capacity experiment and videos 7 and 8 runs of the New York harbour and London case studies, with the five methods of the paper (SGP, Centralized, Agree-then-optimize, Iterative and FCFS); videos 4 and 5 show runs of the communication experiment without Centralized and Pairwise. Where the yield rule and the shared-segment rules leave the order open, FCFS uses the pairwise order rule in videos 4 and 5 and the planned order in videos 1&ndash;3, 7 and 8, as in the paper.
           Videos 1&ndash;3 and 6 are run at 60 aircraft per hour on each route, above the capacity of every method, so that the methods can be told apart. Demand in videos 7 and 8 is stated in operations per hour at the hub; over the two hours it varies from 0.5 to 1.5 times the stated value. Comparisons with the average over seeds use the loss rate of the full run (time-based plus distance-based).
         </p>
@@ -331,45 +224,367 @@
   </div>
 </section>
 
-<!-- Scope and limitations -->
-<section class="section hero is-light" id="scope">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Scope</h2>
-    <div class="content has-text-justified">
-      <ul>
-        <li><strong>Locked pairs only.</strong> The guarantee covers locked pairs; other pairs are left to a tactical layer.</li>
-        <li><strong>Passing times, with a bounded timing error.</strong> The guarantee concerns passing times and assumes that aircraft meet their target times within the margin. The capacities and loss rates in the results above use the time criterion.</li>
-        <li><strong>Shared segments.</strong> For arbitrary changes of speed on a shared segment, the distance statement holds if each aircraft keeps a one-sided promise about its own position (<a href="proofs.html#thm-S1">Theorem S1</a> in <a href="proofs.html#sec-S2">Section S2 of the proofs</a>).</li>
-        <li><strong>Networks and settings.</strong> At the threshold of 0.1 LoS/FH used for the synthetic networks, the capacities of SGP and Centralized do not differ significantly in either city.</li>
-        <li><strong>Information.</strong> In the capacity experiments and the case studies all methods compute targets from correct information; only the coordination messages are lossy.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <!-- Proofs -->
-<section class="section" id="proofs">
-  <div class="container is-max-desktop">
+<section class="section hero is-light" id="proofs">
+  <div class="container is-max-desktop content proofs-body">
     <h2 class="title is-3 has-text-centered">Proofs</h2>
-    <div class="content has-text-justified">
-      <p>The <a href="proofs.html">proofs page</a> contains the proofs of the results of the paper, together with the statements they prove. Numbers without the prefix &ldquo;S&rdquo; refer to the paper.</p>
-      <ul>
-        <li><strong><a href="proofs.html#sec-S1">S1. Proofs of the safety properties</a>.</strong> Theorems 1 and 2 (locked pairs stay separated in time) and Corollaries 1 and 2.</li>
-        <li><strong><a href="proofs.html#sec-S2">S2. Proofs of the distance properties</a>.</strong> Theorems 3 and 4 (distance at a conflict point and on a shared segment), the computation of the required gap, and Theorem S1 for arbitrary changes of speed on a shared segment.</li>
-        <li><strong><a href="proofs.html#sec-S3">S3. Proofs of the progress properties</a>.</strong> Theorem 5 (convergence to the targets), Proposition 1 (bounded delay) and Proposition S1 (time to lock).</li>
-      </ul>
+<p>This part contains the proofs of the results of the paper: the safety properties (Section&nbsp;<a href="#sec-S1">S1</a>), the distance properties (Section&nbsp;<a href="#sec-S2">S2</a>) and the progress properties (Section&nbsp;<a href="#sec-S3">S3</a>). Theorem&nbsp;<a href="#thm-S1">S1</a> and Proposition&nbsp;<a href="#prop-S1">S1</a> are stated in full only here. Section, equation, theorem, corollary and proposition numbers without the prefix &ldquo;S&rdquo; refer to the paper.</p>
+<p>Click a section to unfold it.</p>
+
+<details class="proofs-fold" id="sec-S1">
+<summary>S1. Proofs of the safety properties</summary>
+<div class="proofs-fold-body">
+
+<p>This section proves Theorems&nbsp;1 and 2 and Corollaries&nbsp;1 and 2 of the paper. We first restate the rules of Sections&nbsp;4.1 and 4.2 in the form used by the proofs. For an edge \(e=(i\!\to\! j)\) at conflict point \(c\), \(T_i^c\) is the time at which \(i\) passes \(c\) (\(+\infty\) before the pass) and \(\xiv{i}{e}(t)=x_i(\min(t,T_i^c))\).</p>
+
+<ul class="labelled">
+
+<li id="rule-R1"><span class="item-label">(<strong>R1</strong>)</span><div><em>Cap.</em> \(U_i(t)\) is non-increasing and \(x_i(t)\le U_i(t)\) for all \(t\).</div></li>
+
+<li id="rule-R2"><span class="item-label">(<strong>R2</strong>)</span><div><em>Broadcast.</em> The value broadcast by \(i\) for \(c\) at time \(s\) is \(W_i^c(s)=U_i(s)\) if \(s&lt;T_i^c\) and \(W_i^c(s)=x_i(T_i^c)\) otherwise.</div></li>
+
+<li id="rule-R3"><span class="item-label">(<strong>R3</strong>)</span><div><em>Base.</em> \(V_e=W_i^c(s)\) for some \(s\); every message of \(e\) carries the identifier of \(e\) and, except for the drop message, \(V_e\); the identifier determines \(V_e\), the two filed plans and \(\Delta_e\), and each end adopts \(V_e\) once. Messages with another identifier are ignored.</div></li>
+
+<li id="rule-R4"><span class="item-label">(<strong>R4</strong>)</span><div><em>Opening.</em> When \(i\) learns \(V_e\) it sets \(G_e^i=R_e^i=0\) and from then on keeps \(\xiv{i}{e}\le u_e\) until it has received the drop message of \(e\). After \(i\) has passed \(c\), \(\xiv{i}{e}\) is frozen and this restricts only its grants.</div></li>
+
+<li id="rule-R5"><span class="item-label">(<strong>R5</strong>)</span><div><em>Locking.</em> When \(j\) learns \(V_e\) it sets \(G_e^j=R_e^j=0\). It may lock \(e\) at an instant at which \(\xiv{j}{e}\ge l_e\) (possibly after raising \(x_j\) in the same atomic step, if \(j\) has not passed \(c\)), and from then on keeps \(\xiv{j}{e}\ge l_e\).</div></li>
+
+<li id="rule-R6"><span class="item-label">(<strong>R6</strong>)</span><div><em>Grant.</em> An end may increase its \(G\) only if its own inequality in <a href="#rule-R4">(R4)</a> or <a href="#rule-R5">(R5)</a> remains true; messages carry the cumulative \(G\).</div></li>
+
+<li id="rule-R7"><span class="item-label">(<strong>R7</strong>)</span><div><em>Receive.</em> \(R\leftarrow\max(R,\gamma)\) for a received value \(\gamma\).</div></li>
+
+<li id="rule-R8"><span class="item-label">(<strong>R8</strong>)</span><div><em>Drop.</em> A locked edge is never discarded: each end observes its inequality in <a href="#rule-R4">(R4)</a> or <a href="#rule-R5">(R5)</a> until its own pass, after which its value is frozen. Only \(j\) may discard an unlocked edge; it then never locks it.</div></li>
+
+</ul>
+
+<p>The limits are \(u_e=V_e-G_e^i+R_e^i\) and \(l_e=V_e+\Delta_e+G_e^j-R_e^j\); counters of an end that has not yet learned \(V_e\) count as zero.</p>
+
+<div class="statement" id="lem-S1">
+<p><span class="statement-head"><strong>Lemma S1</strong>.</span> If \(V_e=W_i^c(s)\), then \(\xiv{i}{e}(t)\le V_e\) for all \(t\ge s\).</p>
+</div>
+
+<div class="proof" id="proof-lem-S1">
+<p><em class="proof-head">Proof.</em> If \(s\ge T_i^c\) then \(V_e=x_i(T_i^c)=\xiv{i}{e}(t)\). Otherwise let \(t'=\min(t,T_i^c)\ge s\); by <a href="#rule-R1">(R1)</a>, \(\xiv{i}{e}(t)=x_i(t')\le U_i(t')\le U_i(s)=V_e\). <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<div class="statement" id="lem-S2">
+<p><span class="statement-head"><strong>Lemma S2</strong>.</span> At all times \(R_e^i\le G_e^j\) and \(R_e^j\le G_e^i\).</p>
+</div>
+
+<div class="proof" id="proof-lem-S2">
+<p><em class="proof-head">Proof.</em> \(G\) is non-decreasing, so every message of \(e\) that exists or has existed carries a value no larger than the sender&rsquo;s current \(G\). \(R\) starts at zero and changes only by <a href="#rule-R7">(R7)</a>, and messages are neither corrupted nor forged. Loss, delay, duplication and reordering change which values are merged and when, but not the bound. Messages of an earlier edge between the same aircraft carry another identifier and are ignored by <a href="#rule-R3">(R3)</a>. <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<!-- paper statement -->
+<div class="statement from-paper" id="thm-1">
+<p class="statement-origin">Statement (from the paper)</p>
+<p><span class="statement-head"><strong>Theorem 1</strong> (Locked edges are safe).</span> Suppose every aircraft follows the rules of Sections&nbsp;4.1 and 4.2. Then, for every edge \(e=(i\!\to\! j)\) and every time \(t\) from the instant \(e\) is locked,
+<span class="eq-block" id="eq-9">\[\xiv{j}{e}(t)-\xiv{i}{e}(t)\ \ge\ \Delta_e .
+\tag{9}\]</span>
+This holds for arbitrary loss, delay, duplication and reordering of messages, for any set of aircraft that stop communicating but keep obeying their limits, for arbitrary and mutually inconsistent targets, and without any assumption on clocks.</p>
+</div>
+<!-- /paper statement -->
+
+<div class="proof" id="proof-thm-1">
+<p><em class="proof-head">Proof of Theorem&nbsp;1.</em> Before the leader opens, put \(u_e:=V_e\). We show:
+(c) \(l_e-u_e\ge\Delta_e\) at all times; (b) \(\xiv{i}{e}\le u_e\) from the time \(V_e\) was broadcast; (a) \(\xiv{j}{e}\ge l_e\) from locking on.</p>
+<p>(c) Both ends use the same \(V_e\) by <a href="#rule-R3">(R3)</a>, so \(l_e-u_e=\Delta_e+(G_e^j-R_e^i)+(G_e^i-R_e^j)\ge\Delta_e\) by Lemma&nbsp;<a href="#lem-S2">S2</a>.</p>
+<p>(b) Before opening, \(u_e=V_e\) and the claim is Lemma&nbsp;<a href="#lem-S1">S1</a>. At opening \(u_e=V_e\) again. Afterwards \(u_e\) decreases only by the leader&rsquo;s own grants, which preserve the claim by <a href="#rule-R6">(R6)</a>, and increases on receipt. After the leader has passed \(c\), \(\xiv{i}{e}\) is frozen and, by <a href="#rule-R4">(R4)</a> and <a href="#rule-R6">(R6)</a>, its grants do not take \(u_e\) below it. The leader stops observing \(u_e\) only after the drop message, in which case \(e\) is never locked and the theorem claims nothing.</p>
+<p>(a) The claim holds at the locking instant by <a href="#rule-R5">(R5)</a>. Afterwards \(l_e\) increases only by the follower&rsquo;s own grants, which preserve the claim by <a href="#rule-R6">(R6)</a>, and decreases on receipt.</p>
+<p>Hence \(\xiv{j}{e}-\xiv{i}{e}\ge l_e-u_e\ge\Delta_e\) from locking on; by <a href="#rule-R8">(R8)</a> this continues until both have passed, after which both values are frozen. The argument does not use the order in which the two aircraft pass \(c\). An aircraft that stops communicating no longer changes its counters and still observes its limits, so no step above depends on it. Targets do not appear in the argument, and no rule refers to a clock. <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<!-- paper statement -->
+<div class="statement from-paper" id="cor-1">
+<p class="statement-origin">Statement (from the paper)</p>
+<p><span class="statement-head"><strong>Corollary 1</strong> (No agreement on the order is needed).</span> Theorem&nbsp;1 holds for each locked edge regardless of what any aircraft believes about the direction of any edge; it does not say that an edge will be locked. Since \(\Delta_{ij}+\Delta_{ji}=S_{ij}^c+S_{ji}^c+4m&gt;0\) by (3), the two opposite edges between \(i\) and \(j\) at the same conflict point are never locked at the same time.</p>
+</div>
+<!-- /paper statement -->
+
+<div class="proof" id="proof-cor-1">
+<p><em class="proof-head">Proof of Corollary&nbsp;1.</em> The proof of Theorem&nbsp;1 uses only the two ends&rsquo; own rules for \(e\). If both \((i\!\to\! j)\) and \((j\!\to\! i)\) at \(c\) were locked at some time, the theorem would give, with \(\xi_i\) and \(\xi_j\) the values of the two aircraft at \(c\) (the same for both edges), \(\xi_j-\xi_i\ge\Delta_{ij}\) and \(\xi_i-\xi_j\ge\Delta_{ji}\), hence \(0\ge\Delta_{ij}+\Delta_{ji}\). By (3), \(\Delta_{ij}+\Delta_{ji}=S_{ij}^c+S_{ji}^c+4m&gt;0\). <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<!-- paper statement -->
+<div class="statement from-paper" id="cor-2">
+<p class="statement-origin">Statement (from the paper)</p>
+<p><span class="statement-head"><strong>Corollary 2</strong> (Anytime).</span> If coordination stops at any time and every aircraft keeps its current shift, every locked edge satisfies the inequality of Theorem&nbsp;1.</p>
+</div>
+<!-- /paper statement -->
+
+<div class="proof" id="proof-cor-2">
+<p><em class="proof-head">Proof of Corollary&nbsp;2.</em> Keeping the current shift and sending nothing is an execution of the rules, and Theorem&nbsp;1 makes no assumption on targets or on progress. <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<!-- paper statement -->
+<div class="statement from-paper" id="thm-2">
+<p class="statement-origin">Statement (from the paper)</p>
+<p><span class="statement-head"><strong>Theorem 2</strong> (Passing-time separation).</span> Assume that every aircraft passes each conflict point within \(m\) of the time \(\tau_i^c+x_i\) it aims at, which requires it to change its shift only within its reach window. If \(\Delta_e\) is at least the value in (3), then on every locked edge the actual passing times satisfy \(T_j^c-T_i^c\ge S_{ij}^c\).</p>
+</div>
+<!-- /paper statement -->
+
+<div class="proof" id="proof-thm-2">
+<p><em class="proof-head">Proof of Theorem&nbsp;2.</em> Let \(e=(i\!\to\! j)\) be locked and let \(\xi_i=x_i(T_i^c)\) and \(\xi_j=x_j(T_j^c)\) be the shifts at the passes. Then
+\[T_j^c-T_i^c\ \ge\ (\tau_j^c+\xi_j-m)-(\tau_i^c+\xi_i+m)\ \ge\ \tau_j^c-\tau_i^c+\Delta_e-2m\ \ge\ S_{ij}^c ,\]
+by the assumption on the timing error, Theorem&nbsp;1 once both aircraft have passed, and (3). <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<p><strong class="run-in">Why the cap may not be raised.</strong> Lemma&nbsp;<a href="#lem-S1">S1</a> needs a non-increasing cap: if \(i\) raised \(U_i\) and moved above an earlier broadcast value, a follower that receives that broadcast late would lock against a base that no longer bounds \(x_i\), and version numbers cannot reveal this to it.</p>
+
+<p><strong class="run-in">Why only the follower may drop.</strong> The leader cannot observe whether the follower has locked; if it released an unlocked edge and moved, the follower could still lock with grants received earlier, against limits that the leader no longer respects.</p>
+</div>
+</details>
+
+<details class="proofs-fold" id="sec-S2">
+<summary>S2. Proofs of the distance properties</summary>
+<div class="proofs-fold-body">
+
+<p>This section proves Theorems&nbsp;3 and 4 of the paper, describes the computation of the required gap \(S_{ij}^c\), and states and proves a further result, Theorem&nbsp;<a href="#thm-S1">S1</a>, for aircraft that change their speed repeatedly on a shared segment. As in the paper, \(D\) is the distance standard, \(T_i^c\) the actual passing time of \(i\) at \(c\), and speeds lie in \([v_{\min},v_{\max}]\).</p>
+
+<h3 class="title is-4 proofs-subsection" id="sec-S2-1">S2.1. Distance at a conflict point</h3>
+
+<!-- paper statement -->
+<div class="statement from-paper" id="thm-3">
+<p class="statement-origin">Statement (from the paper)</p>
+<p><span class="statement-head"><strong>Theorem 3</strong> (Distance at a conflict point).</span> Let \(i\) and \(j\) follow their routes through a common point \(c\) exactly, on straight legs with an instantaneous turn at \(c\), with speeds that stay in \([v_{\min},v_{\max}]\) and are otherwise arbitrary. If \(T_j^c-T_i^c\ge S_{ij}^c\), the two aircraft are at least \(D\) apart whenever both are on legs adjacent to \(c\), except while both fly the same leg in the same direction.</p>
+</div>
+<!-- /paper statement -->
+
+<div class="proof" id="proof-thm-3">
+<p><em class="proof-head">Proof of Theorem&nbsp;3.</em> Let \(g=T_j^c-T_i^c\ge S_{ij}^c\) and fix a time \(t\) at which both aircraft are on legs adjacent to \(c\). Write \(\eta=t-T_i^c\). Aircraft \(i\) is on one of the two legs of its route adjacent to \(c\), at a signed along-route distance \(\rho_i\) from \(c\) (negative before the pass), and \(j\) at a signed distance \(\rho_j\) on a leg of its route. Since the speed of \(i\) lies in \([v_{\min},v_{\max}]\) between \(t\) and \(T_i^c\), \(\rho_i=v_i\eta\) for some \(v_i\in[v_{\min},v_{\max}]\) (any value if \(\eta=0\)); likewise \(\rho_j=v_j(\eta-g)\) for some \(v_j\in[v_{\min},v_{\max}]\). Two aircraft that fly the same legs at the constant speeds \(v_i\) and \(v_j\) and pass \(c\) with the same gap \(g\) are therefore at exactly these two positions at time \(t\). By the definition of \(S_{ij}^c\) their distance is at least \(D\) unless both are on the same leg in the same direction. <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<p><strong class="run-in">Extreme speeds suffice.</strong> By this proof, every configuration that can occur with varying speeds also occurs with constant speeds and the same gap, so \(S_{ij}^c\) may be computed from constant speeds. It also suffices to examine the extreme speeds. Since \(\rho_i=v_i\eta\) and \(\rho_j=v_j(\eta-g)\), a configuration \((\rho_i,\rho_j)\) is produced by the speeds \((v_i,v_j)\) exactly when \(\rho_i/v_i-\rho_j/v_j=g\). For a fixed gap \(g\) and one phase of the encounter (both before \(c\), \(i\) after and \(j\) before, both after), the configurations that constant speeds can produce therefore form a convex polygon bounded by two lines of extreme speed pairs, by the limits of the phase, where one aircraft is at \(c\), and by the ends of the legs. Only the line nearer to \(c\) can bind. It belongs to \((v_i,v_j)=(v_{\max},v_{\min})\) while both aircraft are before \(c\), to \((v_{\min},v_{\min})\) while \(i\) has passed \(c\) and \(j\) has not, and to \((v_{\min},v_{\max})\) when both have passed; the pair \((v_{\max},v_{\max})\) never binds. The set of configurations closer than \(D\) is convex and contains \(\rho_i=\rho_j=0\), which is not in the polygon because \(g&gt;0\). From a configuration in the polygon that is closer than \(D\), the straight line toward \(\rho_i=\rho_j=0\) stays in the same phase and closer than \(D\), moves away from the ends of the legs, and therefore leaves the polygon through the line nearer to \(c\). A violation at any speeds thus implies one at one of these three pairs, and the numerical computation uses a grid of speeds that contains them. Along the same straight line the gap \(g\) for which a configuration is possible decreases continuously to zero, so a violation at one gap implies a violation at every smaller gap: the smallest distance does not decrease when the gap grows.</p>
+
+<p><strong class="run-in">Computation of \(S_{ij}^c\).</strong> For the synthetic networks the search uses gaps from 0 to 90&nbsp;s in steps of 0.02&nbsp;s and seven equally spaced speeds per aircraft, including \(v_{\min}\) and \(v_{\max}\), with the closest distance in each phase in closed form; \(S_{ij}^c\) is the largest gap with a violation plus one step, that is, rounded up. In the city networks, where legs are short, all parts of the two routes are compared and not only the legs adjacent to \(c\): positions are taken on a grid of at most 10&nbsp;m, two positions count as close below \(D+10\)&nbsp;m, each close pair of positions is assigned to one conflict point shared by the routes, and \(10~\mathrm{m}/v_{\min}\) (0.2&nbsp;s for the winged vehicle, 0.4&nbsp;s for the multirotor) is added to the resulting gap. In both cases \(S_{ij}^c\) is at least \(S_0\).</p>
+
+<h3 class="title is-4 proofs-subsection" id="sec-S2-2">S2.2. Distance on a shared segment</h3>
+
+<!-- paper statement -->
+<div class="statement from-paper" id="thm-4">
+<p class="statement-origin">Statement (from the paper)</p>
+<p><span class="statement-head"><strong>Theorem 4</strong> (Distance on a shared segment).</span> Let \(i\) and \(j\) fly a straight segment in the same direction, \(i\) entering first. Suppose that both keep their speed in \([v_{\min},v_{\max}]\), change it only within the first \(d_r=(v_{\max}^2-v_{\min}^2)/(2a_{\max})\) of the segment, and hold it constant afterwards. If \(j\) passes the entry node at least \(S_{\mathrm{seg}}=D/v_{\min}+d_r\,(1/v_{\min}-1/v_{\max})\) after \(i\) and the exit node at least \(D/v_{\min}\) after \(i\), then \(j\) does not overtake \(i\) and the two are at least \(D\) apart whenever both are on the segment.</p>
+</div>
+<!-- /paper statement -->
+
+<div class="proof" id="proof-thm-4">
+<p><em class="proof-head">Proof of Theorem&nbsp;4.</em> Let \(L\) be the length of the segment, \(p\in[0,L]\) be a position along the segment, \(t_k(p)\) the time at which aircraft \(k\in\{i,j\}\) is at \(p\), and \(g(p)=t_j(p)-t_i(p)\) the time gap at \(p\); \(g(0)\ge S_{\mathrm{seg}}\) and \(g(L)\ge D/v_{\min}\). Because speeds lie in \([v_{\min},v_{\max}]\), \(p/v_{\max}\le t_k(p)-t_k(0)\le p/v_{\min}\), hence for \(p\le d_r\)
+\[g(p)\ \ge\ g(0)-p\Big(\frac{1}{v_{\min}}-\frac{1}{v_{\max}}\Big)\ \ge\ S_{\mathrm{seg}}-d_r\Big(\frac{1}{v_{\min}}-\frac{1}{v_{\max}}\Big)=\frac{D}{v_{\min}} .\]
+For \(p\ge d_r\) both speeds are constant, so \(g\) is affine on \([d_r,L]\) and \(g(p)\ge\min\big(g(d_r),g(L)\big)\ge D/v_{\min}\). Hence \(g(p)\ge D/v_{\min}&gt;0\) on the whole segment.
+Now let both aircraft be on the segment at time \(t\), with \(i\) at position \(p\). Since \(t_j(p)\ge t+D/v_{\min}&gt;t\), aircraft \(j\) has not yet reached \(p\), so it is behind \(i\), and the distance between them is what \(j\) flies between \(t\) and \(t_j(p)\), at least \(v_{\min}\cdot D/v_{\min}=D\). <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<p>The assumption that speeds change only within the first \(d_r\) makes \(g\) affine on the rest of the segment. If speeds change again later, two aircraft can have sufficient gaps at both nodes and still come closer than \(D\) in between.</p>
+
+<h3 class="title is-4 proofs-subsection" id="sec-S2-3">S2.3. Arbitrary changes of speed on a shared segment</h3>
+
+<p>The following theorem covers this case with one promise for each of the two aircraft. Like the limits \(u_e\) and \(l_e\), each promise concerns only the aircraft&rsquo;s own motion and needs no message.</p>
+<p>For an aircraft \(k\) on a segment of length \(L\) with exit node \(c\), let \(T_k^{0}\) be the time at which it entered and \(p_k(t)\in[0,L]\) its position along the segment. Let \(e=(i\!\to\! j)\) be the edge of the pair at \(c\). While it is on the segment, the leader can compute the latest time at which its upper limit lets it pass \(c\) (before it has opened the edge it uses its cap), and the follower the earliest time at which its lower limit lets it pass \(c\):
+<span class="eq-block" id="eq-S1">\[\overline{T}_i^{c}(t)=\min\!\Big(\tau_i^{c}+u_e(t)+m,\ T_i^{0}+\frac{L}{v_{\min}}\Big),\qquad
+\underline{T}_j^{c}(t)=\max\!\Big(\tau_j^{c}+l_e(t)-m,\ T_j^{0}+\frac{L}{v_{\max}}\Big).
+\tag{S1}\]</span>
+The straight line in the time&ndash;position plane from the entry to this exit time is the <em>reference line</em> of the aircraft.</p>
+
+<div class="statement" id="thm-S1">
+<p><span class="statement-head"><strong>Theorem S1</strong> (Distance on a shared segment for arbitrary changes of speed).</span> Let \(i\) and \(j\) fly a straight segment in the same direction with speeds in \([v_{\min},v_{\max}]\), and let \(\underline{S}\) with \(v_{\min}\underline{S}\ge D\) be such that \(T_j^{0}-T_i^{0}\ge \underline{S}\) and the edge \(e=(i\!\to\! j)\) at the exit node is locked, with a required gap of at least \(\underline{S}\), while both are on the segment. Suppose that the assumption of Theorem&nbsp;2 holds and that the shift of an aircraft is always one it can still realise, so that \(t\le\tau_i^{c}+x_i(t)+m\) while \(i\) has not passed the exit node \(c\). Put \(\varepsilon=(v_{\min}\underline{S}-D)/2\). If, at every time \(t\) at which both are on the segment,
+<span class="eq-block" id="eq-S2">\[p_i(t)\ \ge\ L\,\frac{t-T_i^{0}}{\overline{T}_i^{c}(t)-T_i^{0}}-\varepsilon
+\qquad\text{and}\qquad
+p_j(t)\ \le\ L\,\frac{t-T_j^{0}}{\underline{T}_j^{c}(t)-T_j^{0}}+\varepsilon ,
+\tag{S2}\]</span>
+then \(p_i(t)-p_j(t)\ge D\) at every such time, however often either aircraft changes its speed or its shift.</p>
+</div>
+
+<div class="proof" id="proof-thm-S1">
+<p><em class="proof-head">Proof of Theorem&nbsp;<a href="#thm-S1">S1</a>.</em> Fix a time \(t\) at which both aircraft are on the segment, let \(c\) be the exit node, and write \(a_0=T_i^{0}\), \(a_1=\overline{T}_i^{c}(t)\), \(b_0=T_j^{0}\) and \(b_1=\underline{T}_j^{c}(t)\): at time \(t\) the reference line of the leader runs from time \(a_0\) to time \(a_1\) and that of the follower from \(b_0\) to \(b_1\). By assumption \(b_0-a_0\ge \underline{S}\).</p>
+<p><em>The two exit times.</em> The edge \(e\) is locked at time \(t\), so \(l_e(t)-u_e(t)\ge\Delta_e\) by part (c) of the proof of Theorem&nbsp;1, and \(\Delta_e\ge \underline{S}-(\tau_j^{c}-\tau_i^{c})+2m\) by (3). By <a href="#eq-S1">(S1)</a>, \(b_1\ge\tau_j^{c}+l_e(t)-m\) and \(a_1\le\tau_i^{c}+u_e(t)+m\), hence
+\[b_1-a_1\ \ge\ \tau_j^{c}-\tau_i^{c}+\Delta_e-2m\ \ge\ \underline{S} .\]</p>
+<p><em>The leader is not beyond its reference line&rsquo;s end.</em> Aircraft \(i\) has not passed \(c\) at time \(t\), so \(t\le\tau_i^{c}+x_i(t)+m\le\tau_i^{c}+u_e(t)+m\), the second inequality by part (b) of the same proof; and \(t\le a_0+L/v_{\min}\) because its speed is at least \(v_{\min}\). Hence \(a_0&lt;t\le a_1\), and \(a_1-a_0\le L/v_{\min}\).</p>
+<p><em>The follower&rsquo;s line has not reached the exit.</em> \(b_1-b_0\ge L/v_{\max}&gt;0\). If \(t\ge b_1\), then \(t\ge b_1\ge a_1+\underline{S}&gt;a_1\), which contradicts \(t\le a_1\). Hence \(b_0\le t&lt;b_1\), and the position
+\[y=L\,\frac{t-b_0}{b_1-b_0}\]
+of the follower&rsquo;s reference line at time \(t\) lies in \([0,L)\).</p>
+<p><em>The two lines are \(v_{\min}\underline{S}\) apart.</em> The leader&rsquo;s reference line is at position \(y\) at the time \(t_y=a_0+(a_1-a_0)\,y/L\). Since \(t=b_0+(b_1-b_0)\,y/L\),
+\[t-t_y=(b_0-a_0)\Big(1-\frac{y}{L}\Big)+(b_1-a_1)\,\frac{y}{L}\ \ge\ \underline{S} ,\]
+a weighted mean of the gaps of the two lines at the two nodes. The leader&rsquo;s line advances at the speed \(L/(a_1-a_0)\ge v_{\min}\), so at time \(t\) it is at
+\[L\,\frac{t-a_0}{a_1-a_0}=y+\frac{L}{a_1-a_0}\,(t-t_y)\ \ge\ y+v_{\min}\underline{S} .\]</p>
+<p><em>Conclusion.</em> By <a href="#eq-S2">(S2)</a>, \(p_i(t)\ge y+v_{\min}\underline{S}-\varepsilon\) and \(p_j(t)\le y+\varepsilon\), so \(p_i(t)-p_j(t)\ge v_{\min}\underline{S}-2\varepsilon=D\). <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<p><strong class="run-in">Remarks on Theorem&nbsp;<a href="#thm-S1">S1</a>.</strong> The promises <a href="#eq-S2">(S2)</a> are one-sided: the leader does not fall more than \(\varepsilon\) behind its reference line and the follower does not run more than \(\varepsilon\) ahead of its own, while a leader may be ahead of its line and a follower behind its line by any amount. A leader that has to lose time on a segment should therefore fly fast first and slow down later, and a follower the other way round. For \(\underline{S}=S_0=20\)&nbsp;s, \(\varepsilon\) is about 170&nbsp;m for the winged vehicle and 2&nbsp;m for the multirotor. The condition is sufficient, not necessary, and with it the larger entry gap \(S_{\mathrm{seg}}\) of Theorem&nbsp;4 is not needed.</p>
+
+<p>The proof compares the two aircraft at one instant and uses only that \(l_e-u_e\ge\Delta_e\) at this instant, which is (8); the limits may therefore change, by grants in either direction, while the aircraft are on the segment. A receipt moves the reference line of the receiving aircraft toward the other aircraft (a later latest exit for the leader, an earlier earliest exit for the follower) and so only loosens its promise, whereas an aircraft&rsquo;s own grant tightens its own promise. The realisability of the shift enters only to show that a leader that is still on the segment has not outlived its reference line.</p>
+<p>If the leader has not yet opened \(e\), part (b) of the proof of Theorem&nbsp;1 holds with \(u_e:=V_e\). The leader, which does not know \(V_e\), uses its cap \(U_i(t)\le V_e\) in <a href="#eq-S1">(S1)</a>; this gives an earlier latest exit time \(\overline{T}_i^{c}\) and a stronger promise. An aircraft that leads several others on the segment keeps the promise for the smallest of the upper limits concerned, which implies the others.</p>
+</div>
+</details>
+
+<details class="proofs-fold" id="sec-S3">
+<summary>S3. Proofs of the progress properties</summary>
+<div class="proofs-fold-body">
+
+<p>This section proves Theorem&nbsp;5 and Proposition&nbsp;1 of the paper, and states and proves Proposition&nbsp;<a href="#prop-S1">S1</a>, which gives the bound on the time to lock quoted in Section&nbsp;4.5. The statements concern efficiency only; none is needed for separation.</p>
+
+<h3 class="title is-4 proofs-subsection" id="sec-S3-1">S3.1. Setting of Theorem&nbsp;5</h3>
+
+<p>We consider a set of aircraft and a set \(\mathcal{E}\) of edges from a time \(t_0\) on, under the following assumptions.</p>
+
+<ul class="labelled">
+
+<li id="hyp-H1"><span class="item-label">(<strong>H1</strong>)</span><div><em>Quiescent component.</em> After \(t_0\) no edge is created or dropped and no aircraft of the component passes a conflict point of an edge in \(\mathcal{E}\). Every edge of \(\mathcal{E}\) is locked.</div></li>
+
+<li id="hyp-H2"><span class="item-label">(<strong>H2</strong>)</span><div><em>Common feasible targets.</em> After \(t_0\) every aircraft \(i\) holds a constant target \(x_i^\star\), and the targets satisfy \(x_j^\star-x_i^\star\ge\Delta_e\) for every \(e=(i\!\to\! j)\in\mathcal{E}\). We write \(\sigma_e=x_j^\star-x_i^\star-\Delta_e\ge0\). The cap and the reach window of \(i\) contain \(x_i^\star\) throughout.</div></li>
+
+<li id="hyp-H3"><span class="item-label">(<strong>H3</strong>)</span><div><em>No tight cycle.</em> \(\mathcal{E}\) contains no directed cycle with \(\sum_e\Delta_e=0\). (A directed cycle with a positive sum is excluded by <a href="#hyp-H2">(H2)</a>.)</div></li>
+
+<li id="hyp-H4"><span class="item-label">(<strong>H4</strong>)</span><div><em>Activation.</em> Every aircraft executes the step below infinitely often and broadcasts after each execution; a broadcast carries, for each of its edges, its current counter \(G\) and its current need.</div></li>
+
+<li id="hyp-H5"><span class="item-label">(<strong>H5</strong>)</span><div><em>Fair channel.</em> For every edge and every time \(s\), each end receives at least one message that the other end sent after \(s\). Messages may otherwise be lost, delayed, duplicated and reordered.</div></li>
+
+</ul>
+
+<p>The policy of Section&nbsp;4.4 is used in the following form. Let \(\alpha_i=\max(x_i,x_i^\star)\) and \(\beta_i=\min(x_i,x_i^\star)\). One step of aircraft \(i\) consists of:</p>
+
+<ul class="labelled">
+
+<li id="step-E1"><span class="item-label">(<strong>E1</strong>)</span><div><em>Leader&rsquo;s grant.</em> On every edge \(e\) of which \(i\) is the leader, if \(u_e&gt;\alpha_i\), increase \(G_e^i\) so that \(u_e=\alpha_i\).</div></li>
+
+<li id="step-E2"><span class="item-label">(<strong>E2</strong>)</span><div><em>Follower&rsquo;s grant.</em> On every edge \(e\) of which \(i\) is the follower and on which it has received a need \(N_e\), increase \(G_e^i\) to \(\min\!\big(N_e,\; \beta_i-V_e-\Delta_e+R_e^i\big)\) if this exceeds its present value. The second argument is the value at which \(l_e=\beta_i\).</div></li>
+
+<li id="step-E3"><span class="item-label">(<strong>E3</strong>)</span><div><em>Move.</em> Set \(x_i\) to the point closest to \(x_i^\star\) in the interval between the largest lower limit of its edges as follower and the smallest upper limit of its edges as leader.</div></li>
+
+<li id="step-E4"><span class="item-label">(<strong>E4</strong>)</span><div><em>Need.</em> On every edge \(e\) of which \(i\) is the leader and for which \(u_e&lt;x_i^\star\), set the need to \(N_e=x_i^\star-V_e+G_e^i\), the value of \(R_e^i\) at which \(u_e=x_i^\star\); a received need replaces a smaller one.</div></li>
+
+</ul>
+
+<p>Steps <a href="#step-E1">(E1)</a> and <a href="#step-E2">(E2)</a> are grants in the sense of rule <a href="#rule-R6">(R6)</a>: <a href="#step-E1">(E1)</a> keeps \(x_i\le u_e\) and <a href="#step-E2">(E2)</a> keeps \(x_i\ge l_e\). Since all edges are locked, the interval in <a href="#step-E3">(E3)</a> always contains \(x_i\); hence \(x_i\) stays between its value at \(t_0\) and \(x_i^\star\) and moves monotonically, so the limits
+\[x_i^\infty=\lim_{t\to\infty}x_i(t),\qquad \alpha_i^\infty=\max(x_i^\infty,x_i^\star),\qquad \beta_i^\infty=\min(x_i^\infty,x_i^\star)\]
+exist. Counters are non-decreasing; by <a href="#hyp-H5">(H5)</a>, for every time \(s\) there is a time after which \(R_e^j\ge G_e^i(s)\) and \(R_e^i\ge G_e^j(s)\), and a counter that is constant from some time on is eventually known exactly at the other end.</p>
+
+<h3 class="title is-4 proofs-subsection" id="sec-S3-2">S3.2. Two lemmas</h3>
+
+<div class="statement" id="lem-S3">
+<p><span class="statement-head"><strong>Lemma S3</strong> (An aircraft held above its target).</span> Assume <a href="#hyp-H1">(H1)</a>&ndash;<a href="#hyp-H5">(H5)</a>. If \(x_j^\infty&gt;x_j^\star\), there is an edge \(e=(i\!\to\! j)\) with \(x_i^\infty&gt;x_i^\star\) and
+\(x_j^\infty-x_j^\star\le x_i^\infty-x_i^\star-\sigma_e\).</p>
+</div>
+
+<div class="proof" id="proof-lem-S3">
+<p><em class="proof-head">Proof.</em> After each step of \(j\), <a href="#step-E3">(E3)</a> gives \(x_j=\max(x_j^\star,\max_e l_e)\) over the edges \(e\) into \(j\), since the upper limits do not obstruct a decrease. As \(x_j\ge x_j^\infty&gt;x_j^\star\) at all times, some edge \(e=(i\!\to\! j)\) has \(l_e\ge x_j^\infty\) after infinitely many steps of \(j\).</p>
+<p><em>The follower never grants on \(e\) after \(t_0\).</em> A grant by <a href="#step-E2">(E2)</a> leaves \(l_e\le \beta_j\le x_j^\star\). Afterwards \(l_e\) decreases on receipt and is raised only by further grants, again to at most \(x_j^\star\). Hence \(l_e\le x_j^\star&lt;x_j^\infty\) from the first such grant on, a contradiction. So \(G_e^j\) is constant after \(t_0\), and by <a href="#hyp-H5">(H5)</a> there is a time \(t_1\) after which \(R_e^i=G_e^j=:\bar G^j\).</p>
+<p><em>Bound on \(l_e\).</em> Let \(s&gt;t_1\) be the time of a step of \(i\). After <a href="#step-E1">(E1)</a>, \(u_e=V_e-G_e^i(s)+\bar G^j\le \alpha_i(s)\). For all sufficiently late \(t\), \(R_e^j(t)\ge G_e^i(s)\) and therefore
+\[l_e(t)=V_e+\Delta_e+\bar G^j-R_e^j(t)\ \le\ V_e+\Delta_e+\bar G^j-G_e^i(s)\ \le\ \alpha_i(s)+\Delta_e .\]
+Letting \(s\to\infty\) along the steps of \(i\) gives \(x_j^\infty\le\limsup_t l_e(t)\le \alpha_i^\infty+\Delta_e\).</p>
+<p>If \(x_i^\infty\le x_i^\star\), then \(\alpha_i^\infty=x_i^\star\) and \(x_j^\infty\le x_i^\star+\Delta_e\le x_j^\star\) by <a href="#hyp-H2">(H2)</a>, a contradiction. Hence \(x_i^\infty&gt;x_i^\star\), \(\alpha_i^\infty=x_i^\infty\), and
+\(x_j^\infty-x_j^\star\le x_i^\infty+\Delta_e-x_j^\star=x_i^\infty-x_i^\star-\sigma_e\). <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<div class="statement" id="lem-S4">
+<p><span class="statement-head"><strong>Lemma S4</strong> (An aircraft held below its target).</span> Assume <a href="#hyp-H1">(H1)</a>&ndash;<a href="#hyp-H5">(H5)</a>. If \(x_i^\infty&lt;x_i^\star\), there is an edge \(e=(i\!\to\! j)\) with \(x_j^\infty&lt;x_j^\star\) and
+\(x_i^\star-x_i^\infty\le x_j^\star-x_j^\infty-\sigma_e\).</p>
+</div>
+
+<div class="proof" id="proof-lem-S4">
+<p><em class="proof-head">Proof.</em> After each step of \(i\), <a href="#step-E3">(E3)</a> gives \(x_i=\min(x_i^\star,\min_e u_e)\) over the edges \(e\) out of \(i\); the lower limits do not obstruct an increase, and the cap and the reach window do not by <a href="#hyp-H2">(H2)</a>. As \(x_i\le x_i^\infty&lt;x_i^\star\), some edge \(e=(i\!\to\! j)\) has \(u_e\le x_i^\infty\) after infinitely many steps of \(i\).</p>
+<p><em>The leader never grants on \(e\) after \(t_0\).</em> Since \(x_i&lt;x_i^\star\) throughout, \(\alpha_i=x_i^\star\). If \(u_e\ge x_i^\star\) at some step of \(i\), then <a href="#step-E1">(E1)</a> leaves \(u_e=x_i^\star\), later receipts raise \(u_e\), and later grants lower it to \(x_i^\star\) and no further; \(e\) would never again have \(u_e\le x_i^\infty&lt;x_i^\star\). Hence \(u_e&lt;x_i^\star\) at every step of \(i\), <a href="#step-E1">(E1)</a> never acts on \(e\), and \(G_e^i=:\bar G^i\) is constant after \(t_0\). Consequently \(u_e=V_e-\bar G^i+R_e^i\) is non-decreasing, and the need \(N_e=x_i^\star-V_e+\bar G^i\) is constant and is sent after every step of \(i\).</p>
+<p><em>The follower&rsquo;s answer.</em> By <a href="#hyp-H5">(H5)</a> there is a time \(t_1\) after which \(j\) holds \(N_e\) and \(R_e^j=\bar G^i\). After a step of \(j\) at time \(s&gt;t_1\), <a href="#step-E2">(E2)</a> gives
+\(G_e^j\ge\min\!\big(N_e,\ \beta_j(s)-V_e-\Delta_e+\bar G^i\big)\).
+If \(G_e^j\ge N_e\) at some time, then eventually \(R_e^i\ge N_e\) and \(u_e\ge x_i^\star\), a contradiction. Hence \(G_e^j(s^+)\ge \beta_j(s)-V_e-\Delta_e+\bar G^i\) for every such \(s\), and for all sufficiently late \(t\)
+\[u_e(t)=V_e-\bar G^i+R_e^i(t)\ \ge\ V_e-\bar G^i+G_e^j(s^+)\ \ge\ \beta_j(s)-\Delta_e .\]
+Since \(u_e\) is non-decreasing and at most \(x_i^\infty\) infinitely often, \(u_e\le x_i^\infty\) at all times; letting \(s\to\infty\) gives \(x_i^\infty\ge \beta_j^\infty-\Delta_e\).</p>
+<p>If \(x_j^\infty\ge x_j^\star\), then \(\beta_j^\infty=x_j^\star\) and \(x_i^\infty\ge x_j^\star-\Delta_e\ge x_i^\star\), a contradiction. Hence \(x_j^\infty&lt;x_j^\star\), \(\beta_j^\infty=x_j^\infty\), and
+\(x_i^\star-x_i^\infty\le x_i^\star-x_j^\infty+\Delta_e=x_j^\star-x_j^\infty-\sigma_e\). <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<h3 class="title is-4 proofs-subsection" id="sec-S3-3">S3.3. Proof of Theorem&nbsp;5</h3>
+
+<!-- paper statement -->
+<div class="statement from-paper" id="thm-5">
+<p class="statement-origin">Statement (from the paper)</p>
+<p><span class="statement-head"><strong>Theorem 5</strong> (Convergence to the targets).</span> Consider a component of locked edges that does not change and in which no aircraft passes a conflict point during the period considered. Suppose that all aircraft hold the same targets \(x^\star\), that \(x^\star\) satisfies every edge constraint (3) and lies within the caps and reach windows, that every aircraft keeps executing the rules of Section&nbsp;4.4 in the form (E1)&ndash;(E4) of Section&nbsp;<a href="#sec-S3">S3</a> on the project website, and that, on each edge and in each direction, at least one of the messages sent after any given time is received. If the component contains no directed cycle of edges with \(\sum_e\Delta_e=0\), then</p>
+<ul class="labelled">
+<li><span class="item-label">(a)</span><div>the shifts converge to the targets, \(x(t)\to x^\star\);</div></li>
+<li><span class="item-label">(b)</span><div>if the component is acyclic, every aircraft executes these rules and broadcasts at least every \(P\) seconds and every message is delivered within \(d\) seconds, then \(x=x^\star\) within \((h+1)(3P+2d)\) of the time from which these assumptions hold, where \(h\) is the number of edges on the longest directed path.</div></li>
+</ul>
+</div>
+<!-- /paper statement -->
+
+<div class="proof" id="proof-thm-5a">
+<p><em class="proof-head">Proof of Theorem&nbsp;5&thinsp;(a).</em> Suppose \(x_j^\infty&gt;x_j^\star\) for some \(j\) and put \(\zeta_k=x_k^\infty-x_k^\star\). By Lemma&nbsp;<a href="#lem-S3">S3</a>, \(j=j_0\) has a predecessor \(j_1\) with \(\zeta_{j_1}&gt;0\) and \(\zeta_{j_0}\le\zeta_{j_1}-\sigma_{e_1}\), which in turn has a predecessor \(j_2\), and so on. The set of aircraft is finite, so the sequence returns to an aircraft it has visited and closes a directed cycle. Adding the inequalities around the cycle gives \(0\le-\sum\sigma_e\), hence \(\sigma_e=0\) on every edge of the cycle, that is, \(\sum_e\Delta_e=\sum_e(x_j^\star-x_i^\star)=0\) around a directed cycle, which contradicts <a href="#hyp-H3">(H3)</a>. Hence \(x_j^\infty\le x_j^\star\) for all \(j\). The same argument with Lemma&nbsp;<a href="#lem-S4">S4</a> and successors gives \(x_i^\infty\ge x_i^\star\) for all \(i\). <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<div class="proof" id="proof-thm-5b">
+<p><em class="proof-head">Proof of Theorem&nbsp;5&thinsp;(b).</em> Assume in addition that \(\mathcal{E}\) is acyclic, that every aircraft executes its step at least once in every interval of length \(P\), and that every message is delivered within \(d\). Let \(h\) be the number of edges of a longest directed path, and let the <em>in-rank</em> (<em>out-rank</em>) of an aircraft be the number of edges of a longest directed path ending (starting) at it.</p>
+<p>Two facts are used repeatedly. (i) By <a href="#step-E3">(E3)</a>, once \(x_j\le x_j^\star\) holds after a step of \(j\) and \(l_e\le x_j^\star\) holds from then on for every edge \(e\) into \(j\), then \(x_j\le x_j^\star\) from then on; likewise \(x_i\ge x_i^\star\) is kept once \(u_e\ge x_i^\star\) holds for every edge out of \(i\). (ii) A grant of the follower by <a href="#step-E2">(E2)</a> leaves \(l_e\le\beta_j\le x_j^\star\), and afterwards \(l_e\) decreases on receipt and is raised only by further such grants, so \(l_e\le x_j^\star\) from the first grant after \(t_0\) on. A grant of the leader by <a href="#step-E1">(E1)</a> leaves \(u_e=\alpha_i\ge x_i^\star\), so \(u_e\ge x_i^\star\) from the first step of \(i\) at which \(u_e\ge x_i^\star\) on.</p>
+<p><em>Aircraft above their targets.</em> We show by induction on \(k\) that \(x_j\le x_j^\star\) for every aircraft of in-rank at most \(k\) from time \(t^{\downarrow}_k=t_0+(P+d)+k(2P+d)\) on. An aircraft of in-rank 0 has no lower limit, so after its first step, which takes place before \(t_0+P\), \(x_j\le x_j^\star\), and this is kept by (i). Let \(j\) have in-rank \(k+1\) and let \(e=(i\!\to\! j)\) be any edge into \(j\); \(i\) has in-rank at most \(k\). Let \(s\in(t^{\downarrow}_k,\,t^{\downarrow}_k+P]\) be the time of the first step of \(i\) after \(t^{\downarrow}_k\). If \(j\) has granted on \(e\) between \(t_0\) and \(s+d\), then \(l_e\le x_j^\star\) from \(s+d\) on by (ii). Otherwise \(G_e^j\) is constant on \([t_0,s+d]\); the first broadcast of \(j\) after \(t_0\), sent before \(t_0+P\), carries this value and arrives before \(t_0+P+d\le t^{\downarrow}_k\), so \(R_e^i=G_e^j\) at time \(s\). At \(s\), \(\alpha_i=x_i^\star\) by the induction hypothesis, and <a href="#step-E1">(E1)</a> leaves \(u_e\le x_i^\star\), that is, \(V_e-G_e^i(s)+G_e^j\le x_i^\star\). The broadcast of \(i\) after this step arrives by \(s+d\), after which \(R_e^j\ge G_e^i(s)\) and \(l_e=V_e+\Delta_e+G_e^j-R_e^j\le x_i^\star+\Delta_e\le x_j^\star\) as long as \(j\) does not grant, and by (ii) also after a later grant. Hence at time \(t^{\downarrow}_k+P+d\) every edge into \(j\) has \(l_e\le x_j^\star\) for good. At its next step, before \(t^{\downarrow}_k+2P+d=t^{\downarrow}_{k+1}\), aircraft \(j\) obtains \(x_j\le x_j^\star\) and keeps it by (i).</p>
+<p><em>Aircraft below their targets.</em> We show that \(x_i\ge x_i^\star\) for every aircraft of out-rank at most \(k\) from time \(t^{\uparrow}_k=t_0+P+k(3P+2d)\) on. An aircraft of out-rank 0 has no upper limit except its cap, which lies above \(x_i^\star\) by <a href="#hyp-H2">(H2)</a>; after its first step, before \(t_0+P=t^{\uparrow}_0\), \(x_i\ge x_i^\star\), and this is kept by (i). Let \(i\) have out-rank \(k+1\) and let \(e=(i\!\to\! j)\) be any edge out of \(i\); from \(t^{\uparrow}_k\) on, \(\beta_j=x_j^\star\) by the induction hypothesis. Let \(s_1\in(t^{\uparrow}_k,\,t^{\uparrow}_k+P]\) be the time of the first step of \(i\) after \(t^{\uparrow}_k\) and put \(t'=t^{\uparrow}_k+2P+2d\). We claim \(u_e\ge x_i^\star\) at time \(t'\) and afterwards. If \(u_e\ge x_i^\star\) at some step of \(i\) in \([s_1,t']\), this follows from (ii), because between steps \(u_e\) changes only by receipts, which raise it. Otherwise \(u_e&lt;x_i^\star\) at every step of \(i\) in \([s_1,t']\), so <a href="#step-E1">(E1)</a> does not act on \(e\) in this interval and \(G_e^i\) is constant there. At \(s_1\) aircraft \(i\) sets the need \(N_e=x_i^\star-V_e+G_e^i\) by <a href="#step-E4">(E4)</a> and broadcasts it with \(G_e^i\); both arrive by \(s_1+d\). Aircraft \(j\) steps at some time in \((s_1+d,\,s_1+d+P]\); it then holds a need of at least \(N_e\) and \(R_e^j=G_e^i\), and by <a href="#step-E2">(E2)</a> it raises \(G_e^j\) to at least
+\(\min\!\big(N_e,\ x_j^\star-V_e-\Delta_e+G_e^i\big)=N_e\),
+since \(x_j^\star-\Delta_e\ge x_i^\star\) by <a href="#hyp-H2">(H2)</a>. Its broadcast arrives by \(s_1+2d+P\le t'\), after which \(R_e^i\ge N_e\) and \(u_e=V_e-G_e^i+R_e^i\ge x_i^\star\); until the next step of \(i\) only receipts change \(u_e\), and from that step on (ii) applies. In both cases every edge out of \(i\) has \(u_e\ge x_i^\star\) from \(t'\) on. At its next step, before \(t'+P=t^{\uparrow}_{k+1}\), aircraft \(i\) obtains \(x_i\ge x_i^\star\) and keeps it by (i).</p>
+<p>Ranks are at most \(h\), so \(x=x^\star\) from \(t_0+(P+d)+h(3P+2d)\le t_0+(h+1)(3P+2d)\) on. <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<p><strong class="run-in">The condition on cycles is needed.</strong> Take two aircraft and the edges \((1\!\to\!2)\) and \((2\!\to\!1)\) at two different conflict points with \(\Delta_{12}=1\) and \(\Delta_{21}=-1\), both locked, in the state \(x=(1,2)\) with limits \(l_e=2\), \(u_e=1\) on \(e=(1\!\to\!2)\) and \(l_{e'}=1\), \(u_{e'}=2\) on \(e'=(2\!\to\!1)\), and targets \(x^\star=(0,1)\). Each aircraft has to move earlier and each is held by the lower limit it keeps as a follower; a leader may lower its upper limit only to its own current shift, which does not release the other. The state is safe and stationary. A centralised scheduler would move both at once; under the rules, no step of a single aircraft can release them.</p>
+
+<h3 class="title is-4 proofs-subsection" id="sec-S3-4">S3.4. Bounded delay and time to lock</h3>
+
+<!-- paper statement -->
+<div class="statement from-paper" id="prop-1">
+<p class="statement-origin">Statement (from the paper)</p>
+<p><span class="statement-head"><strong>Proposition 1</strong> (Bounded delay).</span> The shift of an aircraft never exceeds the cap it had when it first broadcast its plan, whatever messages arrive or fail to arrive. In particular, an aircraft whose timing error is at most \(m\) is never asked to pass a conflict point, on account of the protocol, more than this cap plus \(m\) later than planned.</p>
+</div>
+<!-- /paper statement -->
+
+<div class="proof" id="proof-prop-1">
+<p><em class="proof-head">Proof of Proposition&nbsp;1.</em> By rule <a href="#rule-R1">(R1)</a>, \(x_i(t)\le U_i(t)\le U_i(t_i^{\mathrm{b}})\), where \(t_i^{\mathrm{b}}\) is the time of the first broadcast of \(i\). The rule involves only the aircraft&rsquo;s own state. With the timing error bounded by \(m\), the aircraft passes each conflict point, and reaches its destination, at most \(U_i(t_i^{\mathrm{b}})+m\) later than planned. <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<div class="statement" id="prop-S1">
+<p><span class="statement-head"><strong>Proposition S1</strong> (Time to lock).</span> Let a pair be detected at time \(t_{\mathrm{d}}\), and let the handshake of its edge \(e\) consist of \(K\) consecutive transmissions between the two aircraft. Suppose that each aircraft broadcasts at least every \(P\) seconds, that each broadcast is received by the other aircraft independently with probability \(q&gt;0\) and then within \(d\) seconds, that the leader grants down to a level \(\bar u\) when it opens the edge, where the follower can hold \(x_j\ge\bar u+\Delta_e\), and that the follower does not grant before it has locked and locks at the first instant at which the rules allow it. Then the time \(T_{\mathrm{lock}}\) at which \(e\) is locked satisfies
+<span class="eq-block" id="eq-S3">\[\mathbb{E}[T_{\mathrm{lock}}-t_{\mathrm{d}}]\ \le\ K\Big(\frac{P}{q}+d\Big),\qquad
+\Pr\big[T_{\mathrm{lock}}-t_{\mathrm{d}}&gt;Kd+nP\big]\ \le\ \Pr\big[\mathrm{Bin}(n,q)&lt;K\big]\quad(n\ge K).
+\tag{S3}\]</span></p>
+</div>
+
+<div class="proof" id="proof-prop-S1">
+<p><em class="proof-head">Proof of Proposition&nbsp;<a href="#prop-S1">S1</a>.</em> The handshake consists of \(K\) consecutive transmissions, each from one end of the edge to the other; the content of each (base value, cumulative counter) is repeated in every broadcast of the sender once it is available. Transmission \(k\) becomes available at the first broadcast after the previous one has been received, at most \(P\) later; it is then contained in every subsequent broadcast, each of which is received independently with probability \(q\) and, if received, within \(d\). For each \(k\) we count the broadcasts from the first one that contains transmission \(k\) to the first of them that is received; this number \(M_k\) is geometric with parameter \(q\), and the \(M_k\) are independent because they refer to disjoint sets of broadcasts. If another copy arrives earlier, the next transmission only becomes available earlier. Hence the last transmission is received at most \(\sum_k(M_kP+d)\) after detection. On receipt of the leader&rsquo;s grant, \(l_e\le\bar u+\Delta_e\), since the follower has not granted before locking (\(G_e^j=0\)) and \(R_e^j\ge G_e^i=V_e-\bar u\). The follower can hold \(x_j\ge\bar u+\Delta_e\) by assumption and, also by assumption, locks at the first instant at which rule <a href="#rule-R5">(R5)</a> allows it, that is, in the same step. Therefore \(T_{\mathrm{lock}}-t_{\mathrm{d}}\le Kd+P\sum_kM_k\), \(\mathbb{E}[M_k]=1/q\), and \(\Pr[\sum_kM_k&gt;n]\) is the probability of fewer than \(K\) successes in \(n\) independent trials. <span class="qed" role="img" aria-label="End of proof">□</span></p>
+</div>
+
+<p>In the bound on the expectation, \(d\) may be replaced by the mean delay if delays are independent of which broadcasts are received: transmission \(k\) then takes at most \(M_kP\) plus the delay of its first received broadcast, and expectations add.</p>
+</div>
+</details>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Electric vertical take-off and landing (eVTOL) aircraft are regarded as a promising way to relieve urban congestion.
+            Most existing methods to coordinate them in corridor networks, by a ground scheduler that communicates with every aircraft or by agreement among the aircraft, depend on messages arriving in time.
+            To remove this dependence, we propose the Separation Grant Protocol (SGP), a distributed protocol in which each aircraft of a conflicting pair limits its own timing, the two limits alone imply the required gap, and messages only transfer slack.
+            We prove that, for a bounded timing error, such a pair stays separated under arbitrary message loss, delay and reordering without prior agreement on the order, and that, under stated conditions, the exchange converges to a centralised scheduler&rsquo;s solution.
+            On synthetic networks, SGP matches the capacity of a centralised scheduler with perfect information and reaches 1.1&ndash;1.2 times that of an agreement-first scheme derived from NASA&rsquo;s merging and spacing method, with no significant change in losses of separation under up to 50% message loss; in case studies of New York harbour and London, its capacity exceeds the centralised scheduler&rsquo;s.
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- BibTeX -->
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <div class="bibtex-header">
-      <h2 class="title">Cite This Work</h2>
+<!-- Framework -->
+<section class="hero is-small is-light" id="framework">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3" style="max-width: 100%; margin: auto; text-align: center;">Framework</h2>
+      <br>
+      <div class="image-container has-text-centered" style="max-width: 80%; margin: auto;">
+        <img src="static/images/sgp-framework.png?v=20261224-7" alt="Steps that every aircraft runs in SGP, and which of them carry the separation guarantee" style="height: auto;"/>
+        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+          Every aircraft runs the same steps. Only the limits and the handshake carry the time-separation guarantee;
+          an error or disagreement in targets and orders cannot violate it.
+        </h2>
+      </div>
     </div>
-    <!-- TODO: add the BibTeX entry (and restore the copy button from the template) when the paper is available -->
-    <p>The citation will be added when the paper is available.</p>
   </div>
 </section>
 
