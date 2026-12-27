@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<!-- UPDATE LOG
+  2026-12-26: abstract, contributions, captions and concept figure updated to the revised paper; proofs moved to proofs.html.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="SGP: a distributed coordination protocol for passenger eVTOL corridor networks under unreliable communication. Method, results and experiment videos.">
+  <meta property="og:title" content="Separation without agreement: a distributed coordination protocol for passenger eVTOL corridor networks under unreliable communication"/>
+  <meta property="og:description" content="Distributed coordination of passenger eVTOL aircraft in low-altitude corridor networks whose separation guarantee does not depend on message delivery."/>
+  <meta name="keywords" content="urban air mobility, eVTOL, corridor operations, distributed coordination, separation assurance, unreliable communication">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Separation without agreement: a distributed coordination protocol for passenger eVTOL corridor networks under unreliable communication</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <!-- Bump the version whenever index.css changes to avoid stale GitHub Pages/browser caches. -->
+  <link rel="stylesheet" href="static/css/index.css?v=20261226-1">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Separation Grant Protocol (SGP)</h1>
+            <h2 class="subtitle has-text-centered">
+              Separation without agreement: a distributed coordination protocol for passenger eVTOL corridor networks under unreliable communication
+            </h2>
+            <div class="is-size-5 publication-authors">
+              <!-- TODO: authors -->
+              <span class="author-block">Authors to be announced</span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <!-- TODO: affiliations -->
+              <span class="author-block"></span>
+            </div>
+
+            <nav class="paper-access" aria-label="Full paper links">
+              <p class="paper-access-label">Paper</p>
+              <div class="publication-links paper-access-links">
+                <!-- TODO: replace with the real links (arXiv / journal) when available -->
+                <span class="link-block">
+                  <span class="button is-normal is-rounded paper-link" aria-disabled="true">
+                    <span class="icon" aria-hidden="true"><i class="fas fa-file-alt"></i></span>
+                    <span>Under review &ndash; link coming soon</span>
+                  </span>
+                </span>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Abstract -->
+<section class="section hero is-light" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Electric vertical take-off and landing (eVTOL) aircraft are regarded as a promising way to relieve urban congestion.
+            Most existing methods to coordinate them in corridor networks, by a ground scheduler that communicates with every aircraft or by agreement among the aircraft, depend on messages arriving in time.
+            To remove this dependence, we propose the Separation Grant Protocol (SGP), a distributed protocol in which each aircraft of a conflicting pair limits its own timing, the two limits alone imply the required gap, and messages only transfer slack.
+            We prove that, for a bounded timing error, such a pair stays separated under arbitrary message loss, delay and reordering without prior agreement on the order, and that, under stated conditions, the exchange converges to a centralised scheduler&rsquo;s solution.
+            On synthetic networks, SGP matches the capacity of a centralised scheduler with perfect information and reaches 1.1&ndash;1.2 times that of an agreement-first scheme derived from NASA&rsquo;s merging and spacing method, with no significant change in losses of separation under up to 50% message loss; in case studies of New York harbour and London, its capacity exceeds the centralised scheduler&rsquo;s.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key idea -->
+<section class="hero is-small" id="idea">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3" style="max-width: 100%; margin: auto; text-align: center;">Key idea</h2>
+      <br>
+      <div class="image-container has-text-centered" style="max-width: 80%; margin: auto;">
+        <img src="static/images/sgp-concept.png?v=20261226" alt="Corridor network with a conflict point, and the difference between agreeing before acting and holding limits" style="height: auto;"/>
+        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+          Setting and idea. (a) eVTOL aircraft on a corridor network interact at conflict points (merges, crossings, the ends of shared segments, vertiports); at the highlighted merge the leader <em>i</em> keeps <em>x<sub>i</sub></em>&nbsp;&le;&nbsp;<em>u<sub>e</sub></em> and the follower <em>j</em> keeps <em>x<sub>j</sub></em>&nbsp;&ge;&nbsp;<em>l<sub>e</sub></em>, and slack is passed by grant messages.
+          (b) Typical approach: schemes that agree before acting need messages to arrive before aircraft may move.
+          (c) Ours: each aircraft is safe inside its own limit, and a lost message only leaves slack unused.
+        </h2>
+      </div>
+      <div class="content has-text-justified" style="max-width: 80%; margin: 2rem auto 0;">
+        <p>
+          At each conflict point the aircraft that passes first (the leader) holds an upper limit on its timing and the one that passes second (the follower) holds a lower limit.
+          The two limits alone imply the required gap. Messages only move slack, the unused room inside a limit, from an aircraft that does not need it to one that does.
+        </p>
+        <p>
+          Separation between two aircraft at a shared point is one inequality between their passing times. It can be split into two one-sided promises, and each aircraft can keep its own promise without hearing from anyone.
+          Efficiency, meaning who should give way and by how much, is a network-wide question that does need information.
+          Slack is transferred by cumulative counters that only grow and are merged by taking the maximum. A pair is <em>locked</em> once its two limits are in place; a message that is lost, late, duplicated or out of order can then delay an improvement, but it cannot reduce the guaranteed gap of a locked pair.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Framework -->
+<section class="hero is-small" id="framework">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3" style="max-width: 100%; margin: auto; text-align: center;">Framework</h2>
+      <br>
+      <div class="image-container has-text-centered" style="max-width: 80%; margin: auto;">
+        <img src="static/images/sgp-framework.png?v=20261224-7" alt="Steps that every aircraft runs in SGP, and which of them carry the separation guarantee" style="height: auto;"/>
+        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+          Every aircraft runs the same steps. Only the limits and the handshake carry the time-separation guarantee;
+          an error or disagreement in targets and orders cannot violate it.
+        </h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contributions -->
+<section class="section" id="contributions">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Contributions</h2>
+    <div class="content has-text-justified">
+      <ol>
+        <li>
+          <strong>A separation guarantee that does not depend on message delivery.</strong>
+          We propose SGP, in which a locked pair provably keeps its required time separation, for aircraft that meet their target times within a stated margin, under arbitrary loss, delay, duplication and reordering of messages, without timers and without prior agreement on the order. To the best of our knowledge, no other decentralised method for low-altitude traffic has been proved to do this. In the experiments, no significant change in the rate of losses of separation was detected under message loss of up to 50% and mean delays of up to 5&nbsp;s.
+        </li>
+        <li>
+          <strong>Efficiency close to that of a centralised scheduler, without a central node.</strong>
+          Both aircraft of a pair adjust, and we prove that, under the conditions of <a href="proofs.html#thm-5">Theorem&nbsp;5</a>, the exchange of grants converges to the solution of a centralised scheduler with the same orders, in bounded time on acyclic components with bounded message delays, with all locked pairs separated in every intermediate state. A pairwise order rule and a search over the orders of the pairs not yet locked choose who gives way without affecting the guarantee. On three synthetic networks, the capacity of SGP matches that of a centralised scheduler with perfect information and is 1.1 to 1.2 times that of an agreement-first scheme and 1.6 to 2.1 times that of first-come-first-served (FCFS).
+        </li>
+        <li>
+          <strong>Applicability to corridor networks under a distance standard.</strong>
+          We compute time gaps for merges and crossings with turning legs, and for shared segments, that imply the distance standard under stated kinematic assumptions, and add a sufficient condition for arbitrary changes of speed on a shared segment that each aircraft can check from its own state. In case studies on New York harbour and the published helicopter routes of London, for a winged and a multirotor vehicle, SGP has a higher capacity and a lower mean delay than the centralised scheduler.
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Main results -->
+<section class="hero is-small" id="results">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Main results</h2>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">Test networks</h3>
+      <div class="has-text-centered">
+        <img src="static/images/sgp-networks.png" alt="Synthetic networks A, B and C, the New York harbour network and the London network" style="height: auto;"/>
+      </div>
+      <div class="content has-text-justified" style="margin-top: 1rem;">
+        <p>
+          Network A has one merge, network B two merges in sequence joined by a shared segment, and network C is a grid with two crossings and two merges.
+          The New York harbour network uses the public coordinates of three heliports and four airports; its corridors were laid out by us.
+          The London network follows the published helicopter routes, simplified to within 300 m; the choice of the other five aerodromes, the dashed spurs to them, the two flight levels, the pads and the demand are ours.
+        </p>
+        <p>
+          A <em>loss of separation</em> (LoS) is counted when two aircraft pass a conflict point with a gap smaller than required (time criterion); rates are per airborne flight hour (LoS/FH). <em>Capacity</em> is the largest demand at which the mean loss rate stays below 0.1 LoS/FH on the synthetic networks and below 0.5 LoS/FH in the city networks. Brackets give 95% bootstrap intervals.
+          <em>Centralized</em> is a centralised scheduler with perfect, instantaneous knowledge of all aircraft. All methods use the yield rule at vertiports and the shared-segment rules; the order of any other pair is the planned one for first-come-first-served (FCFS) and follows the pairwise order rule for all other methods, including Centralized.
+        </p>
+      </div>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">Synthetic networks</h3>
+      <div class="has-text-centered">
+        <img src="static/images/sgp-capacity.png?v=20261224-7" alt="Loss of separation versus demand, and capacity, of five methods on networks A, B and C" style="height: auto;"/>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Synthetic networks (time criterion, 20 seeds). (a)&ndash;(c) Mean loss rate versus demand per route; logarithmic axis, means of zero are not drawn; the dotted line is the capacity threshold. (d) Capacity on the same demand axis: estimate (marker and number) and 95% bootstrap interval; the dashed line marks the capacity of SGP.</p>
+      </div>
+      <div class="content has-text-justified" style="margin-top: 1rem;">
+        <ul>
+          <li>The capacity of SGP is not significantly different from that of Centralized: the paired ratio is 1.03 [0.93, 1.26], 1.03 [0.94, 1.10] and 1.02 [0.98, 1.06] on networks A, B and C.</li>
+          <li>It is 1.13 to 1.22 times that of Agree-then-optimize, whose aircraft wait for the agreement round and fall back on the FCFS rule if it does not complete in time, 1.34 to 1.60 times that of Iterative, and 1.57, 1.83 and 2.14 times that of FCFS.</li>
+          <li>Of the edges that existed when their follower passed the conflict point, 96.4%, 90.1% and 97.3% were locked at that moment. No time-criterion LoS occurred on a locked edge in any run.</li>
+        </ul>
+      </div>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">Communication faults and inconsistent information</h3>
+      <div class="has-text-centered">
+        <img src="static/images/sgp-communication.png?v=20261224-7" alt="Loss of separation under message loss, delay, outages and input errors on networks B and C" style="height: auto;"/>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Communication faults and input errors at the higher of the two demand levels (time criterion): means over 10 seeds with 95% confidence intervals, cut at zero. Pairwise, in which the two aircraft of a pair split the required adjustment by a request and a reply, is given as numbers (mean &plusmn; 95% half-width) below each condition, because on network C its loss rate is 1.8 to 3.1 times the highest of those drawn. FCFS uses the pairwise order rule here; Centralized (perfect information) was run for the nominal condition only.</p>
+      </div>
+      <div class="content has-text-justified" style="margin-top: 1rem;">
+        <p>In this experiment every method except Centralized learns about other aircraft from received broadcasts; required gaps and the candidate pairs on shared segments are computed from the filed plans, and the speed profile of the aircraft ahead on a shared segment is taken as known.</p>
+        <ul>
+          <li><strong>Message loss and delay.</strong> No significant change in the loss rate of SGP was detected under the combination of 50% message loss with a mean delay of 2 s, or under message loss of up to 50% and mean delays of up to 5 s (95% intervals at the higher of the two demands tested: up to +0.12 LoS/FH).</li>
+          <li><strong>Outages.</strong> Under outages every 2 min the mean loss rate of every distributed method rises; pooled over the two demand levels, that of SGP rises by 0.046 &plusmn; 0.056 LoS/FH on network B and 0.090 &plusmn; 0.066 on network C. SGP has the lowest mean loss rate of the five distributed methods in the figure; the difference is significant against all four others on network C, but on network B only against Pairwise.</li>
+          <li><strong>Inconsistent information.</strong> With schedule errors of &plusmn;3 s no significant change in the pooled loss rate was detected for SGP (+0.010 &plusmn; 0.020 LoS/FH on network B and &minus;0.001 &plusmn; 0.019 on network C; pooled over the two demand levels), nor for the other four distributed methods.</li>
+        </ul>
+      </div>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">New York harbour and London</h3>
+      <div class="bmk-table-wrap">
+        <table class="bmk-perf-table" style="white-space: nowrap;">
+          <thead>
+            <tr><th>Capacity</th><th>New York harbour,<br>winged</th><th>New York harbour,<br>multirotor</th><th>London,<br>winged</th><th>London,<br>multirotor</th></tr>
+          </thead>
+          <tbody>
+            <tr class="bmk-row-ours"><td>SGP</td><td>27.6 [26.4, 29.7]</td><td>20.0 [18.7, 21.1]</td><td>30.5 [29.5, 31.2]</td><td>25.7 [23.9, 27.6]</td></tr>
+            <tr class="bmk-row-ours"><td>SGP with order search</td><td>&gt;30</td><td>23.3 [22.0, 25.4]</td><td>34.8 [32.5, &gt;40]</td><td>29.8 [28.2, 30.8]</td></tr>
+            <tr><td>Centralized</td><td>24.5 [22.3, 25.6]</td><td>17.3 [16.1, 19.0]</td><td>22.1 [21.4, 23.9]</td><td>22.8 [21.6, 24.9]</td></tr>
+            <tr><td>Agree-then-optimize</td><td>23.3 [21.0, 25.5]</td><td>17.3 [16.2, 19.3]</td><td>22.1 [20.5, 24.8]</td><td>20.3 [18.5, 21.6]</td></tr>
+            <tr><td>Iterative</td><td>18.0 [17.3, 19.0]</td><td>15.9 [14.8, 16.7]</td><td>22.7 [21.8, 23.7]</td><td>18.0 [17.1, 19.2]</td></tr>
+            <tr><td>FCFS</td><td>8.7 [6.9, 11.0]</td><td>9.1 [7.7, 10.6]</td><td>15.7 [13.1, 16.9]</td><td>13.1 [11.2, 15.1]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="has-text-centered" style="margin-top: 0.75rem; font-size: 0.9rem;">
+        Demand, in hub operations per hour, at which the mean loss rate reaches 0.5 LoS/FH; 20 seeds in each city. Demand is stated in operations per hour at the hub; over two hours it rises from 0.5 to 1.5 times the stated value in 30 min, stays there for 60 min and falls back in 30 min. The largest demand tested is 30 (New York harbour) and 40 (London) hub operations per hour.
+      </p>
+      <div class="has-text-centered" style="margin-top: 2rem;">
+        <img src="static/images/sgp-city.png?v=20261224-8" alt="Loss of separation and mean delay versus demand in the London case study" style="height: auto;"/>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">London, on the network of published helicopter routes (time criterion, 20 seeds). (a, b) Mean loss rate versus demand for the winged vehicle and the multirotor; logarithmic axis, means of zero are not drawn; the dotted line is the capacity threshold of 0.5 LoS/FH. (c, d) Mean total delay per flight. SGP with order search is drawn as a dashed line with open circles. Capacities are in the table above.</p>
+      </div>
+      <div class="content has-text-justified" style="margin-top: 1rem;">
+        <ul>
+          <li>The capacity of SGP exceeds that of Centralized by 3.1 [1.5, 5.8] (winged) and 2.7 [1.4, 3.8] (multirotor) hub operations per hour in New York harbour, and by 8.4 [7.0, 9.2] and 2.9 [1.4, 4.4] in London.</li>
+          <li>SGP and Centralized behave alike at low demand and diverge at high demand: for the winged vehicle in London they delay a flight by 9 and 11 s on average at 15 hub operations per hour; at 30 the mean delay is 44 s for SGP and 169 s for Centralized. The same pattern is found in New York harbour.</li>
+          <li>The order search over pairs that are not yet locked lowers the loss rate of SGP, pooled over vehicles and demands (5 to 30), by 0.15 &plusmn; 0.03 LoS/FH (38%) in New York harbour and by 0.09 &plusmn; 0.02 LoS/FH (40%) in London, relative to the basic protocol.</li>
+          <li>Of the edges that existed when their follower passed, 96.0% were locked in New York harbour (97.7% with order search) and 95.7% in London (97.5%). No time-criterion LoS occurred on a locked edge in either city, with or without search.</li>
+        </ul>
+      </div>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 2.5rem;">Model checking and BlueSky cross-check</h3>
+      <div class="content has-text-justified">
+        <ul>
+          <li><strong>Model checking.</strong> All 18 two-aircraft instances and 17 smaller three-aircraft instances (11 of them with fixed shifts) were explored completely without a violation; larger instances could not be completed.</li>
+          <li><strong>BlueSky.</strong> The ordering of the methods is confirmed in the open-source simulator BlueSky on networks A, B and C. The timing error of SGP was at most 0.073 s, below a third of the margin of 0.25 s, and no time-criterion LoS occurred on a locked edge with this margin.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experiment videos -->
+<section class="hero teaser" id="videos">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h2 class="title is-3" style="text-align: center;">Experiment videos</h2>
+      <div class="content has-text-justified">
+        <p>
+          Each video replays one simulated traffic sample, with the same flights for every method, side by side.
+          Aircraft fly fixed routes in a corridor network and resolve conflicts by timing only:
+          speed changes in cruise and delay on the ground before take-off.
+          The videos play 16 times faster than real time; the clock shows simulation time, and the counters start at the beginning of the excerpt.
+          Each excerpt is a nine-minute window of a single run, so its counts illustrate the behaviour and are not results; the rates over all seeds are given above and in the paper.
+          All methods run with the settings of the paper: videos 1&ndash;3 show runs of the capacity experiment and videos 7 and 8 runs of the New York harbour and London case studies, with the five methods of the paper (SGP, Centralized, Agree-then-optimize, Iterative and FCFS); videos 4 and 5 show runs of the communication experiment without Centralized and Pairwise. Where the yield rule and the shared-segment rules leave the order open, FCFS uses the pairwise order rule in videos 4 and 5 and the planned order in videos 1&ndash;3, 7 and 8, as in the paper.
+          Videos 1&ndash;3 and 6 are run at 60 aircraft per hour on each route, above the capacity of every method, so that the methods can be told apart. Demand in videos 7 and 8 is stated in operations per hour at the hub; over the two hours it varies from 0.5 to 1.5 times the stated value. Comparisons with the average over seeds use the loss rate of the full run (time-based plus distance-based).
+        </p>
+      </div>
+
+      <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">1. Single merge (network A)</h2>
+      <video poster="static/videos/net_a_poster.jpg?v=20261224-7" controls muted playsinline loop height="100%">
+        <source src="static/videos/net_a.mp4?v=20261224-7" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" id="cap-net_a">
+        Two routes merge into one corridor. SGP, Centralized, Agree-then-optimize, Iterative and first-come-first-served (FCFS) at 60 aircraft per hour on each route. Losses of separation in this excerpt (time-based + distance-based): SGP 2 + 1, Centralized 2 + 2, Agree-then-optimize 5 + 3, Iterative 8 + 3, FCFS 6 + 3. Loss rates of this run relative to the 20-seed averages: Iterative 1.6, other methods 1.0&ndash;1.3.
+      </h2>
+
+      <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">2. Two merges in sequence (network B)</h2>
+      <video poster="static/videos/net_b_poster.jpg?v=20261224-7" controls muted playsinline loop height="100%">
+        <source src="static/videos/net_b.mp4?v=20261224-7" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" id="cap-net_b">
+        The merged stream shares a segment and then merges with a third route; same methods and demand as video 1. In this excerpt (time-based + distance-based): SGP 10 + 9, Centralized 13 + 9, Agree-then-optimize 15 + 13, Iterative 24 + 12, FCFS 17 + 16. Loss rates of this run relative to the 20-seed averages: 0.9&ndash;1.2.
+      </h2>
+
+      <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">3. Grid with crossings and merges (network C)</h2>
+      <video poster="static/videos/net_c_poster.jpg?v=20261224-7" controls muted playsinline loop height="100%">
+        <source src="static/videos/net_c.mp4?v=20261224-7" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" id="cap-net_c">
+        Four vertiports, two crossings and two merges; conflicts are coupled through shared aircraft; same methods and demand as video 1. In this excerpt (time-based + distance-based): SGP 3 + 2, Centralized 3 + 2, Agree-then-optimize 8 + 4, Iterative 8 + 3, FCFS 6 + 5. Loss rates of this run relative to the 20-seed averages: 0.8&ndash;1.0.
+      </h2>
+
+      <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">4. Inconsistent inputs (network C)</h2>
+      <video poster="static/videos/comm_inconsistent_poster.jpg?v=20261224-7" controls muted playsinline loop height="100%">
+        <source src="static/videos/comm_inconsistent.mp4?v=20261224-7" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" id="cap-comm_inconsistent">
+        35 aircraft per hour on each route. Each aircraft knows the others only from their broadcasts, and for each receiver&ndash;sender pair a copied value is wrong by 3 s (either sign) with probability 0.3. SGP, Agree-then-optimize, Iterative and FCFS. In this excerpt (time-based + distance-based): SGP 0 + 0, Agree-then-optimize 1 + 1, Iterative 8 + 4, FCFS 3 + 2. Loss rates of this run relative to the 10-seed averages: SGP 0.8, other methods 1.7&ndash;2.2.
+      </h2>
+
+      <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">5. Communication outages (network C)</h2>
+      <video poster="static/videos/comm_outage_poster.jpg?v=20261224-7" controls muted playsinline loop height="100%">
+        <source src="static/videos/comm_outage.mp4?v=20261224-7" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" id="cap-comm_outage">
+        Same methods and demand as video 4, with correct copies but outages: after its filed departure each aircraft loses its link for 20 s on average, every 2 min on average. In this excerpt (time-based + distance-based): SGP 1 + 1, Agree-then-optimize 2 + 1, Iterative 4 + 3, FCFS 2 + 2. Loss rates of this run relative to the 10-seed averages: 1.0&ndash;1.4.
+      </h2>
+
+      <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">6. Shared corridor segment (network B)</h2>
+      <video poster="static/videos/shared_segment_poster.jpg?v=20261224-7" controls muted playsinline loop height="100%">
+        <source src="static/videos/shared_segment.mp4?v=20261224-7" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" id="cap-shared_segment">
+        Left: SGP, where a pair keeps the same order at the entry and the exit of a shared segment. Right: SGP with the same settings but without the shared-segment rules, so that each point is ordered on its own; two overtakings occur inside the segment (at simulation times 21:47 and 22:09), none on the left. The excerpt was chosen to show them; the variant is not one of the paper's experiments. In this excerpt (time-based + distance-based): SGP 7 + 3, without the rules 6 + 4.
+      </h2>
+
+      <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">7. New York harbour network</h2>
+      <video poster="static/videos/city_poster.jpg?v=20261224-7" controls muted playsinline loop height="100%">
+        <source src="static/videos/city.mp4?v=20261224-7" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" id="cap-city">
+        Winged vehicle, 25 hub operations per hour (stated value; over the two hours the demand varies from 0.5 to 1.5 times this); both directions of each corridor are flown, on two flight levels. SGP (without order search), Centralized, Agree-then-optimize, Iterative and FCFS. Losses of separation in this excerpt (time-based + distance-based): SGP 0 + 0, Centralized 1 + 0, Agree-then-optimize 2 + 0, Iterative 1 + 0, FCFS 5 + 2. Loss rates of this run relative to the 20-seed averages: 1.0&ndash;1.4.
+      </h2>
+
+      <h2 class="title is-4" style="margin-top: 3rem; text-align: center;">8. London helicopter-route network</h2>
+      <video poster="static/videos/city_london_poster.jpg?v=20261224-7" controls muted playsinline loop height="100%">
+        <source src="static/videos/city_london.mp4?v=20261224-7" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" id="cap-city_london">
+        Same vehicle, demand and methods as video 7, on the network of published helicopter routes. Losses of separation in this excerpt (time-based + distance-based): SGP 0 + 0, Centralized 4 + 1, Agree-then-optimize 2 + 1, Iterative 2 + 0, FCFS 11 + 6. Loss rates of this run relative to the 20-seed averages: SGP 0.3, Centralized 1.4, Agree-then-optimize 1.0, Iterative 0.7, FCFS 1.1.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- Scope and limitations -->
+<section class="section hero is-light" id="scope">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Scope</h2>
+    <div class="content has-text-justified">
+      <ul>
+        <li><strong>Locked pairs only.</strong> The guarantee covers locked pairs; other pairs are left to a tactical layer.</li>
+        <li><strong>Passing times, with a bounded timing error.</strong> The guarantee concerns passing times and assumes that aircraft meet their target times within the margin. The capacities and loss rates in the results above use the time criterion.</li>
+        <li><strong>Shared segments.</strong> For arbitrary changes of speed on a shared segment, the distance statement holds if each aircraft keeps a one-sided promise about its own position (<a href="proofs.html#thm-S1">Theorem S1</a> in <a href="proofs.html#sec-S2">Section S2 of the proofs</a>).</li>
+        <li><strong>Networks and settings.</strong> At the threshold of 0.1 LoS/FH used for the synthetic networks, the capacities of SGP and Centralized do not differ significantly in either city.</li>
+        <li><strong>Information.</strong> In the capacity experiments and the case studies all methods compute targets from correct information; only the coordination messages are lossy.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Proofs -->
+<section class="section" id="proofs">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Proofs</h2>
+    <div class="content has-text-justified">
+      <p>The <a href="proofs.html">proofs page</a> contains the proofs of the results of the paper, together with the statements they prove. Numbers without the prefix &ldquo;S&rdquo; refer to the paper.</p>
+      <ul>
+        <li><strong><a href="proofs.html#sec-S1">S1. Proofs of the safety properties</a>.</strong> Theorems 1 and 2 (locked pairs stay separated in time) and Corollaries 1 and 2.</li>
+        <li><strong><a href="proofs.html#sec-S2">S2. Proofs of the distance properties</a>.</strong> Theorems 3 and 4 (distance at a conflict point and on a shared segment), the computation of the required gap, and Theorem S1 for arbitrary changes of speed on a shared segment.</li>
+        <li><strong><a href="proofs.html#sec-S3">S3. Proofs of the progress properties</a>.</strong> Theorem 5 (convergence to the targets), Proposition 1 (bounded delay) and Proposition S1 (time to lock).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">Cite This Work</h2>
+    </div>
+    <!-- TODO: add the BibTeX entry (and restore the copy button from the template) when the paper is available -->
+    <p>The citation will be added when the paper is available.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p class="columns is-centered">
+            This page was built using the&nbsp;<a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
