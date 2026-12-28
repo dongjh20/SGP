@@ -562,10 +562,10 @@ since \(x_j^\star-\Delta_e\ge x_i^\star\) by <a href="#hyp-H2">(H2)</a>. Its bro
         <div class="content has-text-justified">
           <p>
             Electric vertical take-off and landing (eVTOL) aircraft are regarded as a promising way to relieve urban congestion.
-            However, most existing coordination methods keep the aircraft separated only if messages arrive in time.
-            To remove this dependence, we propose the Separation Grant Protocol (SGP), a distributed protocol in which each aircraft of a conflicting pair limits its own timing, the two limits alone imply the required gap, and messages only transfer slack.
-            We prove that, for a bounded timing error, such a pair stays separated under arbitrary message loss, delay and reordering without prior agreement on the order, and that, under stated conditions, the exchange converges to a centralised scheduler&rsquo;s solution.
-            On synthetic networks, SGP matches the capacity of a centralised scheduler with perfect information and reaches 1.1&ndash;1.2 times that of an agreement-first scheme derived from NASA&rsquo;s merging and spacing method, with no significant change in losses of separation under up to 50% message loss; in case studies of New York harbour and London, its capacity exceeds the centralised scheduler&rsquo;s.
+            However, most existing coordination methods depend on reliable communication to ensure collision avoidance among eVTOLs.
+            To address this limitation, we propose the Separation Grant Protocol (SGP), a distributed protocol in which each aircraft of a conflicting pair limits its own timing, the two limits alone imply the required gap, and messages only transfer slack.
+            We prove that, for a bounded timing error, such a pair stays separated under arbitrary message loss, delay and reordering without prior agreement on the order, and that the exchange converges to a centralised scheduler&rsquo;s solution under certain conditions.
+            Real-world case studies of New York harbour and London show that SGP achieves 13&ndash;38% higher capacity than both a classical agreement-based distributed method and a centralised scheduler.
           </p>
         </div>
       </div>
